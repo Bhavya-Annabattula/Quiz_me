@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>unprompted.ml — AI &amp; ML Interview Research &amp; Speaking Practice</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            ink: {
+              950: '#0b0d12',
+              900: '#111827',
+              800: '#1f2937',
+              700: '#374151',
+              600: '#4b5563',
+              500: '#6b7280',
+              400: '#9ca3af'
+            },
+            paper: {
+              50: '#faf9f6',
+              100: '#f3f1ec',
+              200: '#e6e2d8'
+            },
+            accent: {
+              50: '#eef4ff',
+              100: '#dce7ff',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      body {
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+    }
+    .card-shadow {
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -8px rgba(15, 23, 42, 0.06);
+    }
+    .dark .card-shadow {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -10px rgba(0, 0, 0, 0.55);
+    }
+    .ring-transition {
+      transition: stroke-dashoffset 0.35s linear;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-draw {
+      animation: fadeSlideUp 0.28s ease-out;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(107, 114, 128, 0.3); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(107, 114, 128, 0.5); }
+    .hidden-strict { display: none !important; }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brass:linear-gradient(#f6e3a8,#c99b45 55%,#a87a2c)}
+body{font-family:Figtree,system-ui,sans-serif;color:#2b2118;background:radial-gradient(90% 60% at 50% 12%,#ffd89a44,transparent 70%),repeating-linear-gradient(92deg,#0000 0 7px,#00000014 8px 9px,#0000 10px 23px),linear-gradient(90deg,#a9774b,#bd8a5b 40%,#9c6b42) fixed!important}
+html.dark body{color:#f3eadb;background:radial-gradient(75% 55% at 50% 15%,#ffcf8540,transparent 70%),repeating-linear-gradient(92deg,#0000 0 7px,#0000003a 8px 9px,#0000 10px 23px),linear-gradient(90deg,#2a1a10,#3b2516 40%,#22140c) fixed!important}
+h1,h2,h3,#timerDisplay{font-family:Lora,Georgia,serif!important}
+[class*="uppercase"]{text-transform:none!important;letter-spacing:0!important}
+header{background:linear-gradient(#2e2621,#191411)!important;border:0!important;box-shadow:0 1px 0 #ffffff1f inset,0 6px 18px #0007}
+header .nav-btn,header #soundToggle,header #themeToggle,#brandBtn span{color:#f3eadb!important}
+#brandBtn>span:first-child{background:var(--brass)!important;color:#2b2118!important}
+header .nav-btn.font-semibold,#modeResearchBtn.font-semibold,#modeImpromptuBtn.font-semibold{background:var(--brass)!important;color:#2b2118!important;box-shadow:inset 0 1px 0 #fff9,0 2px 4px #0006}
+#view-practice{max-width:48rem;margin-inline:auto}
+#stage{background:linear-gradient(160deg,#fffdf6,#f1e7d2)!important;border:0!important;border-radius:5px!important;color:#2b2118;transform:rotate(-.35deg);box-shadow:0 1px 1px #0005,0 8px 14px #0004,0 34px 60px #0008,7px 8px 0 -2px #d9ccb0!important}
+html.dark #stage{background:linear-gradient(160deg,#f4ead4,#d5c4a3)!important}
+#stage [class*="text-"]:not(button):not(button *){color:#2b2118!important}
+#stage button:not(#drawBtn):not(#primaryPhaseBtn),#stage textarea,#stage input,#stage select,#stage [class*="bg-paper-"]{background:#fffaf0!important;color:#2b2118!important;border:1px solid #b9a682!important}
+#stage>div:first-child{border-bottom:2px solid #b5443c;padding-bottom:.75rem}
+#topicStage{min-height:210px;background:repeating-linear-gradient(transparent 0 33px,#7c9ac055 33px 34px)}
+#topicTitle{font-size:clamp(2rem,6vw,3.4rem)!important;line-height:1.15!important;text-wrap:balance}
+#timerRing{color:#8a6420}#timerRing.text-amber-500{color:#c2620c}#timerRing.text-rose-500{color:#a92f2a}
+#drawBtn,#primaryPhaseBtn,#createListBtn,#practiceBookmarksBtn,#goPracticeFromHistory{background:var(--brass)!important;color:#2b2118!important;border:1px solid #76541c;border-radius:999px;font-weight:700;box-shadow:inset 0 1px 0 #fffa,0 4px 0 #76541c,0 9px 14px #0005}
+#drawBtn,#primaryPhaseBtn{padding:.85rem 1.75rem}
+#drawBtn:active,#primaryPhaseBtn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #fffa,0 1px 0 #76541c,0 3px 6px #0005}
+:focus-visible{outline:3px solid #e8871e;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="bg-paper-50 text-ink-900 dark:bg-ink-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-paper-200/80 dark:border-slate-800/80 bg-paper-50/90 dark:bg-ink-950/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <button id="brandBtn" type="button" class="flex items-center gap-2 shrink-0 group">
+        <span class="w-7 h-7 rounded-lg bg-ink-900 dark:bg-accent-500 text-white flex items-center justify-center font-mono text-xs font-bold tracking-tight">ml</span>
+        <span class="font-semibold text-base tracking-tight text-ink-900 dark:text-white">unprompted<span class="text-accent-600 dark:text-accent-500">.ml</span></span>
+      </button>
+
+      <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-1" aria-label="Primary">
+        <button data-nav="practice" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">Practice</button>
+        <button data-nav="library" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">Library</button>
+        <button data-nav="history" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">History</button>
+        <button data-nav="lists" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">My Lists</button>
+      </nav>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="soundToggle" type="button" title="Toggle timer chime" class="p-2 rounded-lg text-ink-600 dark:text-slate-400 hover:bg-paper-200/70 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle sound">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+        <button id="themeToggle" type="button" title="Toggle dark mode" class="p-2 rounded-lg text-ink-600 dark:text-slate-400 hover:bg-paper-200/70 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle theme">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 pb-20">
+
+    <!-- ==================== VIEW: PRACTICE ==================== -->
+    <section id="view-practice" class="space-y-8">
+      <!-- Mode Toggle + Subtitle -->
+      <div class="text-center space-y-4">
+        <div class="inline-flex items-center p-1 rounded-xl bg-paper-200/70 dark:bg-slate-800/80 border border-paper-200 dark:border-slate-700/80">
+          <button id="modeResearchBtn" type="button" class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all">
+            <i data-lucide="search" class="w-4 h-4"></i>
+            <span>Deep Research</span>
+          </button>
+          <button id="modeImpromptuBtn" type="button" class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all">
+            <i data-lucide="brain" class="w-4 h-4"></i>
+            <span>Impromptu Drill</span>
+          </button>
+        </div>
+
+        <p id="modeSubtitle" class="text-sm sm:text-base text-ink-600 dark:text-slate-400 max-w-xl mx-auto">
+          Draw an AI/ML concept, research it on a timer, close your notes, then explain it like you're in an interview.
+        </p>
+
+        <!-- Active Custom List Banner -->
+        <div id="activeListBanner" class="hidden-strict inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-50 dark:bg-accent-500/15 border border-accent-100 dark:border-accent-500/30 text-accent-700 dark:text-blue-300 text-xs font-medium">
+          <i data-lucide="list" class="w-3.5 h-3.5"></i>
+          <span>Drawing from: <strong id="activeListName"></strong></span>
+          <button id="clearActiveListBtn" type="button" class="ml-1 hover:underline opacity-80 hover:opacity-100">Clear</button>
+        </div>
+      </div>
+
+      <!-- Filter Row -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        <select id="practiceCategory" aria-label="Filter by category" class="px-3 py-2 rounded-lg text-sm bg-white dark:bg-slate-900 border border-paper-200 dark:border-slate-700 text-ink-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-accent-500/40 max-w-full">
+          <option value="ALL">All AI/ML fields</option>
+        </select>
+
+        <select id="practiceTier" aria-label="Filter by depth tier" class="px-3 py-2 rounded-lg text-sm bg-white dark:bg-slate-900 border border-paper-200 dark:border-slate-700 text-ink-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-accent-500/40">
+          <option value="ALL">All depth levels</option>
+          <option value="Core">Must-Know Core</option>
+          <option value="Senior">Senior / Deep</option>
+          <option value="Niche">Niche / Frontier</option>
+        </select>
+
+        <label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-white dark:bg-slate-900 border border-paper-200 dark:border-slate-700 text-ink-700 dark:text-slate-300 cursor-pointer select-none">
+          <input id="skipMasteredCheck" type="checkbox" checked class="rounded border-gray-300 text-accent-600 focus:ring-accent-500" />
+          <span>Skip mastered &amp; ignored</span>
+        </label>
+
+        <span id="poolCountBadge" class="text-xs font-mono text-ink-500 dark:text-slate-400 px-2"></span>
+      </div>
+
+      <!-- Main Stage Card -->
+      <div id="stage" class="bg-white dark:bg-slate-900 rounded-2xl border border-paper-200 dark:border-slate-800 card-shadow p-6 sm:p-10 transition-colors">
+
+        <!-- Phase Indicator Pill -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+          <div class="flex items-center gap-2">
+            <span id="phaseDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="phaseLabel" class="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-slate-400">Ready</span>
+          </div>
+          <div id="topicMetaBadges" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+
+        <!-- Topic Display -->
+        <div id="topicStage" class="text-center py-4 sm:py-6 space-y-3 min-h-[120px] flex flex-col items-center justify-center">
+          <h1 id="topicTitle" class="text-2xl sm:text-4xl font-bold tracking-tight text-ink-900 dark:text-white leading-tight max-w-2xl">
+            Draw it. Research it. Explain it.
+          </h1>
+          <p id="topicHint" class="hidden-strict text-sm sm:text-base text-ink-600 dark:text-slate-300 max-w-xl bg-paper-50 dark:bg-slate-800/70 border border-paper-200 dark:border-slate-700 rounded-xl px-4 py-2.5 mt-2"></p>
+        </div>
+
+        <!-- Topic Quick Actions (shown after a topic is drawn) -->
+        <div id="topicActionRow" class="hidden-strict flex flex-wrap items-center justify-center gap-2 pb-6">
+          <button id="toggleHintBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-paper-100 dark:bg-slate-800 text-ink-700 dark:text-slate-300 hover:bg-paper-200/80 dark:hover:bg-slate-700 transition-colors">
+            <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+            <span id="toggleHintLabel">Show interview angle</span>
+          </button>
+          <button id="bookmarkTopicBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-paper-100 dark:bg-slate-800 text-ink-700 dark:text-slate-300 hover:bg-paper-200/80 dark:hover:bg-slate-700 transition-colors">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+            <span>Bookmark</span>
+          </button>
+          <button id="ignoreTopicBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-paper-100 dark:bg-slate-800 text-ink-700 dark:text-slate-300 hover:bg-paper-200/80 dark:hover:bg-slate-700 transition-colors">
+            <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+            <span>Already know (skip)</span>
+          </button>
+        </div>
+
+        <!-- Timer Display (shown in research / prep / speaking / ready-to-speak) -->
+        <div id="timerPanel" class="hidden-strict flex flex-col items-center justify-center py-4 space-y-4">
+          <div class="relative w-44 h-44 sm:w-48 sm:h-48 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="6" fill="none" class="text-paper-200 dark:text-slate-800" />
+              <circle id="timerRing" cx="60" cy="60" r="52" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="326.73" stroke-dashoffset="0" class="text-accent-600 dark:text-accent-500 ring-transition" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="timerDisplay" class="font-mono text-4xl sm:text-5xl font-bold tracking-tight text-ink-900 dark:text-white tabular-nums">10:00</span>
+              <span id="timerSubLabel" class="text-xs font-medium text-ink-500 dark:text-slate-400 mt-1 uppercase tracking-wider">Research</span>
+            </div>
+          </div>
+
+          <!-- Speaking Framework Cues -->
+          <div id="speakingCues" class="hidden-strict grid grid-cols-3 gap-2 w-full max-w-lg text-center pt-1">
+            <div class="p-2.5 rounded-xl bg-paper-50 dark:bg-slate-800/70 border border-paper-200 dark:border-slate-700">
+              <div id="cue1Title" class="text-xs font-semibold text-accent-600 dark:text-blue-400">1. Intuition</div>
+              <div id="cue1Desc" class="text-[11px] text-ink-500 dark:text-slate-400 mt-0.5">Plain definition</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-paper-50 dark:bg-slate-800/70 border border-paper-200 dark:border-slate-700">
+              <div id="cue2Title" class="text-xs font-semibold text-accent-600 dark:text-blue-400">2. Mechanics</div>
+              <div id="cue2Desc" class="text-[11px] text-ink-500 dark:text-slate-400 mt-0.5">Math &amp; trade-offs</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-paper-50 dark:bg-slate-800/70 border border-paper-200 dark:border-slate-700">
+              <div id="cue3Title" class="text-xs font-semibold text-accent-600 dark:text-blue-400">3. Production</div>
+              <div id="cue3Desc" class="text-[11px] text-ink-500 dark:text-slate-400 mt-0.5">Caveat &amp; real use</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ready-to-Speak Curtain -->
+        <div id="curtainPanel" class="hidden-strict max-w-md mx-auto my-4 p-5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-center space-y-2">
+          <div class="inline-flex items-center gap-1.5 text-amber-800 dark:text-amber-300 font-semibold text-sm">
+            <i data-lucide="book-x" class="w-4 h-4"></i>
+            Close your notes before you speak
+          </div>
+          <p class="text-xs text-amber-900/80 dark:text-amber-200/80 leading-relaxed">
+            Your 4-line scratchpad is now hidden. Pause for a breath, recall the core idea from memory, and start the speaking timer when ready.
+          </p>
+        </div>
+
+        <!-- 4-Line Research Notes Scratchpad -->
+        <div id="notesPanel" class="hidden-strict max-w-2xl mx-auto mt-4 pt-5 border-t border-paper-200 dark:border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-slate-400 flex items-center gap-1.5">
+              <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
+              4-Line Research Map (closes before speaking)
+            </h3>
+            <span class="text-[11px] text-ink-400 dark:text-slate-500">Keep each line brief</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="noteDef" class="block text-xs font-medium text-ink-600 dark:text-slate-300 mb-1">Definition (1 sentence)</label>
+              <textarea id="noteDef" rows="2" placeholder="What problem does it solve in plain terms?" class="w-full rounded-lg text-sm bg-paper-50 dark:bg-slate-800/70 border border-paper-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent-500/40 resize-none"></textarea>
+            </div>
+            <div>
+              <label for="noteMath" class="block text-xs font-medium text-ink-600 dark:text-slate-300 mb-1">Core Mechanism / Math</label>
+              <textarea id="noteMath" rows="2" placeholder="Key equation, complexity, or algorithm step..." class="w-full rounded-lg text-sm bg-paper-50 dark:bg-slate-800/70 border border-paper-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent-500/40 resize-none"></textarea>
+            </div>
+            <div>
+              <label for="noteExample" class="block text-xs font-medium text-ink-600 dark:text-slate-300 mb-1">Concrete Production Example</label>
+              <textarea id="noteExample" rows="2" placeholder="Where is this used in real systems?" class="w-full rounded-lg text-sm bg-paper-50 dark:bg-slate-800/70 border border-paper-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent-500/40 resize-none"></textarea>
+            </div>
+            <div>
+              <label for="noteCaveat" class="block text-xs font-medium text-ink-600 dark:text-slate-300 mb-1">Main Caveat / Trade-off</label>
+              <textarea id="noteCaveat" rows="2" placeholder="When does it fail or lose to an alternative?" class="w-full rounded-lg text-sm bg-paper-50 dark:bg-slate-800/70 border border-paper-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent-500/40 resize-none"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Controls Bar -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-6">
+          <button id="drawBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-ink-900 dark:bg-white text-white dark:text-ink-900 hover:bg-ink-800 dark:hover:bg-slate-100 transition-all active:scale-[0.98] shadow-sm">
+            <i data-lucide="shuffle" class="w-4 h-4"></i>
+            <span id="drawBtnLabel">Draw a topic</span>
+          </button>
+
+          <button id="primaryPhaseBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-accent-600 hover:bg-accent-700 text-white transition-all active:scale-[0.98] shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
+            <i data-lucide="play" class="w-4 h-4"></i>
+            <span id="primaryPhaseBtnLabel">Research for 10 min</span>
+          </button>
+
+          <button id="pauseBtn" type="button" class="hidden-strict inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium bg-paper-100 dark:bg-slate-800 text-ink-800 dark:text-slate-200 hover:bg-paper-200 dark:hover:bg-slate-700 transition-colors">
+            <i data-lucide="pause" class="w-4 h-4"></i>
+            <span id="pauseBtnLabel">Pause</span>
+          </button>
+
+          <button id="skipPhaseBtn" type="button" class="hidden-strict inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium bg-paper-100 dark:bg-slate-800 text-ink-800 dark:text-slate-200 hover:bg-paper-200 dark:hover:bg-slate-700 transition-colors">
+            <i data-lucide="skip-forward" class="w-4 h-4"></i>
+            <span id="skipPhaseBtnLabel">Done researching</span>
+          </button>
+        </div>
+
+        <!-- Timer Length Settings Bar -->
+        <div class="mt-6 pt-5 border-t border-paper-200/80 dark:border-slate-800 flex flex-wrap items-center justify-center gap-4 text-xs text-ink-500 dark:text-slate-400">
+          <div id="researchDurationWrap" class="flex items-center gap-2">
+            <span>Research:</span>
+            <select id="researchMinutesSelect" aria-label="Research duration" class="rounded-md bg-paper-50 dark:bg-slate-800 border border-paper-200 dark:border-slate-700 px-2 py-1 text-ink-800 dark:text-slate-200 font-mono">
+              <option value="2">2m</option>
+              <option value="5">5m</option>
+              <option value="10" selected>10m</option>
+              <option value="15">15m</option>
+              <option value="20">20m</option>
+              <option value="30">30m</option>
+              <option value="45">45m</option>
+              <option value="60">60m</option>
+            </select>
+          </div>
+          <div id="prepDurationWrap" class="hidden-strict flex items-center gap-2">
+            <span>Prep:</span>
+            <select id="prepSecondsSelect" aria-label="Prep duration" class="rounded-md bg-paper-50 dark:bg-slate-800 border border-paper-200 dark:border-slate-700 px-2 py-1 text-ink-800 dark:text-slate-200 font-mono">
+              <option value="0">Off</option>
+              <option value="15">15s</option>
+              <option value="30" selected>30s</option>
+              <option value="60">1m</option>
+              <option value="120">2m</option>
+              <option value="300">5m</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <span>Speak:</span>
+            <select id="speakMinutesSelect" aria-label="Speaking duration" class="rounded-md bg-paper-50 dark:bg-slate-800 border border-paper-200 dark:border-slate-700 px-2 py-1 text-ink-800 dark:text-slate-200 font-mono">
+              <option value="1">1m</option>
+              <option value="2" selected>2m</option>
+              <option value="3">3m</option>
+              <option value="5">5m</option>
+              <option value="10">10m</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Local Audio Recorder (optional) -->
+        <div id="recorderPanel" class="hidden-strict mt-6 pt-5 border-t border-paper-200/80 dark:border-slate-800 max-w-xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs font-medium text-ink-600 dark:text-slate-300">
+              <i data-lucide="mic" class="w-4 h-4 text-accent-600 dark:text-blue-400"></i>
+              <span>Optional local voice take</span>
+              <span id="recStatusDot" class="hidden-strict w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="recStartBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/60 hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors">Record</button>
+              <button id="recStopBtn" type="button" class="hidden-strict px-3 py-1.5 rounded-lg text-xs font-medium bg-ink-900 dark:bg-white text-white dark:text-ink-900 transition-colors">Stop</button>
+            </div>
+          </div>
+          <p id="recMessage" class="hidden-strict text-xs text-ink-500 dark:text-slate-400 mt-2"></p>
+          <div id="recPlaybackWrap" class="hidden-strict mt-3 flex flex-wrap items-center gap-2">
+            <audio id="recAudio" controls class="h-9 flex-1 min-w-[200px]"></audio>
+            <a id="recDownloadBtn" download="ml-practice-take.webm" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-paper-100 dark:bg-slate-800 text-ink-700 dark:text-slate-200 hover:bg-paper-200 dark:hover:bg-slate-700">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Save
+            </a>
+          </div>
+        </div>
+
+        <!-- Post-Round Self-Review Panel -->
+        <div id="reviewPanel" class="hidden-strict mt-6 pt-6 border-t border-paper-200 dark:border-slate-800 max-w-2xl mx-auto space-y-4">
+          <div class="text-center">
+            <h3 class="text-base font-semibold text-ink-900 dark:text-white">How did that explanation feel?</h3>
+            <p class="text-xs text-ink-500 dark:text-slate-400 mt-0.5">Rate your confidence to save this round to History and update your interview coverage.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button data-rate="mastered" class="rate-btn flex flex-col items-center p-3 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/60 dark:bg-emerald-950/30 hover:bg-emerald-100/70 dark:hover:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 transition-colors">
+              <i data-lucide="check-circle-2" class="w-5 h-5 mb-1"></i>
+              <span class="text-sm font-semibold">Solid / Mastered</span>
+              <span class="text-[11px] opacity-80">Ready for an interview</span>
+            </button>
+            <button data-rate="review" class="rate-btn flex flex-col items-center p-3 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/60 dark:bg-amber-950/30 hover:bg-amber-100/70 dark:hover:bg-amber-900/40 text-amber-800 dark:text-amber-300 transition-colors">
+              <i data-lucide="rotate-ccw" class="w-5 h-5 mb-1"></i>
+              <span class="text-sm font-semibold">Shaky / Review</span>
+              <span class="text-[11px] opacity-80">Re-draw this later</span>
+            </button>
+            <button data-rate="blank" class="rate-btn flex flex-col items-center p-3 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/60 dark:bg-rose-950/30 hover:bg-rose-100/70 dark:hover:bg-rose-900/40 text-rose-800 dark:text-rose-300 transition-colors">
+              <i data-lucide="alert-circle" class="w-5 h-5 mb-1"></i>
+              <span class="text-sm font-semibold">Blank / Study Soon</span>
+              <span class="text-[11px] opacity-80">Flag as knowledge gap</span>
+            </button>
+          </div>
+          <div id="savedNotesReveal" class="hidden-strict p-4 rounded-xl bg-paper-50 dark:bg-slate-800/60 border border-paper-200 dark:border-slate-700 text-xs space-y-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Coverage KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-paper-200 dark:border-slate-800 p-4">
+          <div class="text-xs text-ink-500 dark:text-slate-400">Total AI/ML Topics</div>
+          <div id="statTotal" class="text-2xl font-bold font-mono mt-1 text-ink-900 dark:text-white">0</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-paper-200 dark:border-slate-800 p-4">
+          <div class="text-xs text-ink-500 dark:text-slate-400">Mastered</div>
+          <div id="statMastered" class="text-2xl font-bold font-mono mt-1 text-emerald-600 dark:text-emerald-400">0</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-paper-200 dark:border-slate-800 p-4">
+          <div class="text-xs text-ink-500 dark:text-slate-400">Rounds Completed</div>
+          <div id="statRounds" class="text-2xl font-bold font-mono mt-1 text-accent-600 dark:text-blue-400">0</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-paper-200 dark:border-slate-800 p-4">
+          <div class="text-xs text-ink-500 dark:text-slate-400">Need Review</div>
+          <div id="statReview" class="text-2xl font-bold font-mono mt-1 text-amber-600 dark:text-amber-400">0</div>
+        </div>
+      </div>
+
+      <!-- How a Round Works -->
+      <div class="pt-4 space-y-4">
+        <h2 class="text-lg font-semibold tracking-tight text-ink-900 dark:text-white text-center">How one interview round works</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-paper-200 dark:border-slate-800 p-5 space-y-2">
+            <span class="inline-flex w-6 h-6 rounded-full bg-paper-200 dark:bg-slate-800 text-xs font-mono font-bold items-center justify-center">1</span>
+            <h3 class="font-semibold text-sm">Let the draw expose gaps</h3>
+            <p class="text-xs text-ink-600 dark:text-slate-400 leading-relaxed">
+              Instead of re-reading topics you already know, draw from core fundamentals to niche frontier concepts across 12 AI/ML fields.
+            </p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-paper-200 dark:border-slate-800 p-5 space-y-2">
+            <span class="inline-flex w-6 h-6 rounded-full bg-paper-200 dark:bg-slate-800 text-xs font-mono font-bold items-center justify-center">2</span>
+            <h3 class="font-semibold text-sm">Research with a 4-line map</h3>
+            <p class="text-xs text-ink-600 dark:text-slate-400 leading-relaxed">
+              Use papers, docs, or textbooks on the clock. Capture one line each for definition, math/mechanism, production example, and main caveat.
+            </p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-paper-200 dark:border-slate-800 p-5 space-y-2">
+            <span class="inline-flex w-6 h-6 rounded-full bg-paper-200 dark:bg-slate-800 text-xs font-mono font-bold items-center justify-center">3</span>
+            <h3 class="font-semibold text-sm">Close notes &amp; explain aloud</h3>
+            <p class="text-xs text-ink-600 dark:text-slate-400 leading-relaxed">
+              Recognition feels like mastery—explaining without notes reveals where your answer gets hand-wavy before an interviewer does.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: LIBRARY ==================== -->
+    <section id="view-library" class="hidden-strict space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight">AI &amp; ML Topic Library</h1>
+          <p id="libraryCountLabel" class="text-sm text-ink-600 dark:text-slate-400 mt-1">Loading curated topics...</p>
+        </div>
+        <div class="inline-flex p-1 rounded-lg bg-paper-200/70 dark:bg-slate-800 self-start">
+          <button data-libmode="research" class="lib-mode-btn px-3 py-1.5 rounded-md text-xs font-medium">Deep Research</button>
+          <button data-libmode="impromptu" class="lib-mode-btn px-3 py-1.5 rounded-md text-xs font-medium">Impromptu Drills</button>
+          <button data-libmode="ALL" class="lib-mode-btn px-3 py-1.5 rounded-md text-xs font-medium">All</button>
+        </div>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <div class="sm:col-span-2 relative">
+          <i data-lucide="search" class="w-4 h-4 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="libSearch" type="text" placeholder="Search concepts (e.g. FlashAttention, DPO, drift, Kalman)..." class="w-full pl-9 pr-3 py-2 rounded-lg text-sm bg-white dark:bg-slate-900 border border-paper-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-accent-500/40" />
+        </div>
+        <select id="libCategory" class="px-3 py-2 rounded-lg text-sm bg-white dark:bg-slate-900 border border-paper-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-accent-500/40">
+          <option value="ALL">All Categories</option>
+        </select>
+        <div class="flex gap-2">
+          <select id="libTier" class="flex-1 px-2.5 py-2 rounded-lg text-sm bg-white dark:bg-slate-900 border border-paper-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-accent-500/40">
+            <option value="ALL">All Tiers</option>
+            <option value="Core">Core</option>
+            <option value="Senior">Senior</option>
+            <option value="Niche">Niche</option>
+          </select>
+          <select id="libStatus" class="flex-1 px-2.5 py-2 rounded-lg text-sm bg-white dark:bg-slate-900 border border-paper-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-accent-500/40">
+            <option value="ALL">Any Status</option>
+            <option value="new">Not Started</option>
+            <option value="mastered">Mastered</option>
+            <option value="review">Review / Blank</option>
+            <option value="bookmarked">Bookmarked</option>
+            <option value="ignored">Ignored</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Library List -->
+      <div id="libraryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      <div id="libraryEmpty" class="hidden-strict text-center py-12 bg-white dark:bg-slate-900 rounded-xl border border-paper-200 dark:border-slate-800 text-sm text-ink-500 dark:text-slate-400">
+        No topics match your filters. Try clearing your search.
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: HISTORY ==================== -->
+    <section id="view-history" class="hidden-strict space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight">Practice History</h1>
+          <p class="text-sm text-ink-600 dark:text-slate-400 mt-1">Stored locally in your browser. Re-practice any shaky topic anytime.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="exportHistoryBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-paper-200 dark:border-slate-700 hover:bg-paper-100 dark:hover:bg-slate-800">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export JSON
+          </button>
+          <button id="clearHistoryBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Clear
+          </button>
+        </div>
+      </div>
+
+      <div id="historyList" class="space-y-3"></div>
+      <div id="historyEmpty" class="hidden-strict text-center py-14 bg-white dark:bg-slate-900 rounded-xl border border-paper-200 dark:border-slate-800 space-y-3">
+        <i data-lucide="clock" class="w-8 h-8 text-ink-400 mx-auto"></i>
+        <p class="text-sm text-ink-600 dark:text-slate-400">No practice rounds recorded yet.</p>
+        <button id="goPracticeFromHistory" type="button" class="px-4 py-2 rounded-lg text-sm font-medium bg-accent-600 text-white hover:bg-accent-700">Start your first round</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: MY LISTS ==================== -->
+    <section id="view-lists" class="hidden-strict space-y-6">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">My Topic Lists</h1>
+        <p class="text-sm text-ink-600 dark:text-slate-400 mt-1">Create focused cram decks (e.g. "Company X Interview Loop" or "LLM Infra") and draw exclusively from them.</p>
+      </div>
+
+      <!-- Create Custom List -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-paper-200 dark:border-slate-800 card-shadow p-5 sm:p-6 space-y-4">
+        <h2 class="text-sm font-semibold">Create a new custom list</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="newListName" type="text" placeholder="List name (e.g. Google MLE Cram)" class="sm:col-span-2 px-3 py-2 rounded-lg text-sm bg-paper-50 dark:bg-slate-800 border border-paper-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-accent-500/40" />
+          <select id="newListMode" class="px-3 py-2 rounded-lg text-sm bg-paper-50 dark:bg-slate-800 border border-paper-200 dark:border-slate-700">
+            <option value="research">Deep Research style</option>
+            <option value="impromptu">Impromptu drill style</option>
+          </select>
+        </div>
+        <div>
+          <label for="newListItems" class="block text-xs text-ink-500 dark:text-slate-400 mb-1">Topics (one per line)</label>
+          <textarea id="newListItems" rows="4" placeholder="RoPE vs ALiBi&#10;FlashAttention-2 tiling and SRAM&#10;GRPO vs PPO for reasoning models&#10;Design a semantic job search reranker" class="w-full rounded-lg text-sm bg-paper-50 dark:bg-slate-800 border border-paper-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent-500/40 font-mono text-xs"></textarea>
+        </div>
+        <button id="createListBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-ink-900 dark:bg-white text-white dark:text-ink-900 hover:bg-ink-800 dark:hover:bg-slate-100">
+          <i data-lucide="plus" class="w-4 h-4"></i> Save Topic List
+        </button>
+      </div>
+
+      <!-- Saved Lists -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-ink-700 dark:text-slate-300">Saved Decks</h2>
+        </div>
+        <div id="customListsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Bookmarked Built-in Topics Shortcut -->
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-paper-200 dark:border-slate-800 p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-sm font-semibold">Bookmarked Built-in Topics</h3>
+          <p id="bookmarkedCountDesc" class="text-xs text-ink-500 dark:text-slate-400 mt-0.5">0 topics bookmarked from the main library.</p>
+        </div>
+        <button id="practiceBookmarksBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-accent-600 text-white hover:bg-accent-700 disabled:opacity-40" disabled>Practice Bookmarks</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden-strict fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-ink-900 dark:bg-white text-white dark:text-ink-900 text-xs font-medium shadow-lg flex items-center gap-2">
+    <span id="toastText"></span>
+  </div>
+
+  <!-- In-page Confirmation Modal -->
+  <div id="confirmModal" class="hidden-strict fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-paper-200 dark:border-slate-800 max-w-sm w-full p-6 space-y-4 shadow-xl">
+      <h3 id="confirmTitle" class="text-base font-semibold">Are you sure?</h3>
+      <p id="confirmDesc" class="text-sm text-ink-600 dark:text-slate-400"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-medium bg-paper-100 dark:bg-slate-800 hover:bg-paper-200 dark:hover:bg-slate-700">Cancel</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CURATED AI & ML TOPIC LIBRARY (Core -> Senior -> Niche / Frontier)
+    // Format: [title, category, tier, mode, hint]
+    // =========================================================================
+    const RAW_TOPICS = [
+      // 1. Math, Probability & Statistics
+      ["Bias-Variance Trade-off & irreducible error", "Math & Stats", "Core", "research", "Connect model complexity, generalization gap, and why ensembles reduce variance vs bias."],
+      ["Maximum Likelihood Estimation (MLE) vs MAP", "Math & Stats", "Core", "research", "Show how Gaussian/Laplace priors turn MAP into L2/L1 regularization."],
+      ["KL Divergence, Cross-Entropy & JS Divergence", "Math & Stats", "Core", "research", "Explain forward vs reverse KL (mode-covering vs mode-seeking) and asymmetry."],
+      ["Eigenvalues, Eigenvectors & SVD", "Math & Stats", "Core", "research", "Link SVD directly to PCA, low-rank approximation, and LoRA."],
+      ["Bayes' Theorem, Conjugate Priors & Posterior Updates", "Math & Stats", "Core", "research", "Give a concrete ML example like Beta-Binomial CTR estimation."],
+      ["Central Limit Theorem vs Law of Large Numbers", "Math & Stats", "Core", "research", "Explain how CLT powers A/B test confidence intervals and z-scores."],
+      ["Hypothesis Testing, p-values, Type I/II Errors & Power", "Math & Stats", "Core", "research", "Discuss sample size calculation and the multiple testing problem (Bonferroni/FDR)."],
+      ["Simpson's Paradox & Berkson's Paradox in ML data", "Math & Stats", "Senior", "research", "How confounding shifts model coefficients when you aggregate cohorts."],
+      ["Convexity, Hessians, Saddle Points & Condition Number", "Math & Stats", "Senior", "research", "Why high-dimensional non-convex loss landscapes are dominated by saddle points, not bad local minima."],
+      ["Lagrange Multipliers & KKT Conditions", "Math & Stats", "Senior", "research", "Connect constrained optimization to SVM dual formulation and support vectors."],
+      ["Wasserstein Distance (Earth Mover's Distance)", "Math & Stats", "Niche", "research", "Why it stays smooth when distributions have non-overlapping supports (unlike KL/JS)."],
+      ["Fisher Information Matrix & Natural Gradient", "Math & Stats", "Niche", "research", "Explain curvature in parameter space vs distribution space (also connects to TRPO/K-FAC)."],
+      ["Mutual Information & Information Bottleneck Theory", "Math & Stats", "Niche", "research", "Explain MINE/InfoNCE lower bounds and compression vs prediction phases."],
+      ["Stein's Paradox & Shrinkage Estimators", "Math & Stats", "Niche", "research", "Why biased James-Stein estimators beat MLE in 3+ dimensions."],
+      ["Martingales & Optional Stopping Problem in A/B Tests", "Math & Stats", "Niche", "research", "Why peeking at A/B tests inflates false positives and how sequential testing fixes it."],
+
+      // 2. Classical ML & Tabular
+      ["L1 (Lasso) vs L2 (Ridge) vs Elastic Net Regularization", "Classical ML", "Core", "research", "Use geometric diamond vs circle constraint intuition to explain sparsity."],
+      ["Logistic Regression: odds, log-odds, & why cross-entropy", "Classical ML", "Core", "research", "Explain why MSE creates a non-convex loss with sigmoid."],
+      ["Decision Trees: Gini vs Entropy vs Variance Reduction", "Classical ML", "Core", "research", "Discuss greedy splits, high variance, and why trees are invariant to monotonic feature scaling."],
+      ["Random Forest vs Gradient Boosted Decision Trees (GBDT)", "Classical ML", "Core", "research", "Bagging (variance) vs boosting (bias) and out-of-bag error."],
+      ["XGBoost vs LightGBM vs CatBoost", "Classical ML", "Core", "research", "Compare second-order grads, histogram/leaf-wise growth (GOSS/EFB), and ordered target encoding."],
+      ["Support Vector Machines (SVM) & the Kernel Trick", "Classical ML", "Core", "research", "Explain soft margin C, RBF kernel, and why SVMs struggle at massive N."],
+      ["K-Means, GMM (EM Algorithm) & DBSCAN", "Classical ML", "Core", "research", "Compare hard vs soft assignments, cluster shapes, and hyperparameter sensitivity."],
+      ["PCA vs t-SNE vs UMAP", "Classical ML", "Core", "research", "Global linear variance vs local neighborhood preservation; why t-SNE distances aren't interpretable."],
+      ["Handling Imbalanced Classes & Metric Selection", "Classical ML", "Core", "research", "PR-AUC vs ROC-AUC, class weighting, threshold tuning, and why SMOTE can hurt calibration."],
+      ["Probability Calibration: Platt Scaling vs Isotonic Regression", "Classical ML", "Senior", "research", "Brier score, ECE, reliability diagrams, and why tree models & neural nets get overconfident."],
+      ["Data Leakage: Target, Temporal & Train-Test Contamination", "Classical ML", "Core", "research", "Walk through subtle leaks like fitting scalers or target encoders before splitting."],
+      ["Feature Selection: Permutation, SHAP & Boruta", "Classical ML", "Senior", "research", "Compare Gini importance bias on high-cardinality features vs Shapley values."],
+      ["SHAP (Shapley Values) vs LIME", "Classical ML", "Senior", "research", "Cooperative game theory axioms, TreeSHAP efficiency, and local linear surrogate instability."],
+      ["Out-of-Fold Target Encoding & Smoothing", "Classical ML", "Senior", "research", "How to encode high-cardinality categoricals without overfitting rare categories."],
+      ["Survival Analysis & Censored Data (Cox Proportional Hazards)", "Classical ML", "Niche", "research", "Modeling time-to-churn or time-to-event when right-censoring breaks standard regression."],
+      ["Gaussian Processes & Bayesian Optimization (UCB / EI)", "Classical ML", "Niche", "research", "Non-parametric uncertainty estimation and acquisition functions for hyperparameter tuning."],
+      ["Isotonic & Monotonic Constraints in GBDTs", "Classical ML", "Niche", "research", "Enforcing domain rules (e.g., higher credit score never lowers approval odds) in production."],
+
+      // 3. Deep Learning Core
+      ["Backpropagation, Computational Graphs & Autograd", "Deep Learning", "Core", "research", "Forward/reverse mode AD, chain rule caching, and why reverse mode dominates scalar loss."],
+      ["Vanishing & Exploding Gradients", "Deep Learning", "Core", "research", "Contrast Jacobian spectra, activation derivatives, gradient clipping, and residual paths."],
+      ["Activation Functions: ReLU, GELU, SiLU/SwiGLU", "Deep Learning", "Core", "research", "Dead ReLUs, smooth gating, and why modern LLMs standardized on SwiGLU."],
+      ["BatchNorm vs LayerNorm vs RMSNorm vs GroupNorm", "Deep Learning", "Core", "research", "Which axes get normalized, train vs inference behavior, and why RMSNorm won in LLMs."],
+      ["Pre-Norm vs Post-Norm Transformer Stability", "Deep Learning", "Senior", "research", "Gradient highway preservation vs representation collapse and warmup sensitivity."],
+      ["Optimizers: SGD+Momentum, RMSProp, Adam & AdamW", "Deep Learning", "Core", "research", "Decoupled weight decay in AdamW vs L2 regularization in standard Adam."],
+      ["Weight Initialization: Xavier/Glorot vs Kaiming/He", "Deep Learning", "Core", "research", "Preserving forward activation variance and backward gradient variance."],
+      ["Dropout, DropPath (Stochastic Depth) & Label Smoothing", "Deep Learning", "Core", "research", "How regularization changes effective ensemble behavior and prevents logit explosion."],
+      ["Learning Rate Schedules: Cosine Decay, Warmup & WSD", "Deep Learning", "Senior", "research", "Why LLMs need warmup and how Warmup-Stable-Decay enables continual pretraining."],
+      ["Double Descent Phenomenon", "Deep Learning", "Senior", "research", "Classical U-curve vs modern interpolation threshold when parameters exceed training points."],
+      ["Mixed Precision Training: FP32, FP16, BF16 & Loss Scaling", "Deep Learning", "Senior", "research", "Exponent vs mantissa bits: why BF16 avoids dynamic loss scaling that FP16 requires."],
+      ["Gradient Checkpointing (Activation Recomputation)", "Deep Learning", "Senior", "research", "Trading ~33% extra FLOPs for dramatic activation memory savings."],
+      ["Muon, Lion & Adafactor Memory-Efficient Optimizers", "Deep Learning", "Niche", "research", "Orthogonalized momentum updates vs factored second moments vs 1-bit sign updates."],
+      ["Lottery Ticket Hypothesis & Neural Network Pruning", "Deep Learning", "Niche", "research", "Sparse trainable subnetworks vs structured 2:4 N:M sparsity on GPU tensor cores."],
+      ["Neural Tangent Kernel (NTK) & Feature Learning", "Deep Learning", "Niche", "research", "Infinite-width lazy training regime vs why real deep nets learn hierarchical features."],
+      ["Grokking (Delayed Generalization After Overfitting)", "Deep Learning", "Niche", "research", "Role of weight decay and circuit formation long after train loss hits zero."],
+      ["μP (Maximal Update Parametrization)", "Deep Learning", "Niche", "research", "Transferring optimal learning rates zero-shot from tiny proxy models to massive runs."],
+
+      // 4. Transformers & Attention
+      ["Scaled Dot-Product Attention & √d_k Scaling", "Transformers", "Core", "research", "Explain variance growth of dot products and softmax saturation without scaling."],
+      ["Multi-Head Attention (MHA) vs MQA vs GQA", "Transformers", "Core", "research", "How KV head sharing shrinks KV cache memory bandwidth during autoregressive decoding."],
+      ["Encoder-Only vs Decoder-Only vs Encoder-Decoder", "Transformers", "Core", "research", "Causal masking, bidirectional context, and why decoder-only dominated scaling."],
+      ["Positional Encodings: Sinusoidal, Learned, RoPE & ALiBi", "Transformers", "Core", "research", "How Rotary Position Embedding encodes relative distance inside Q/K dot products."],
+      ["KV Cache Math & Memory Bottlenecks", "Transformers", "Core", "research", "Derive exact bytes per token: 2 * layers * kv_heads * head_dim * bytes_per_elem."],
+      ["FlashAttention (v1/v2/v3) & IO-Awareness", "Transformers", "Senior", "research", "SRAM vs HBM hierarchy, tiling, online softmax rescaling, and avoiding N×N materialization."],
+      ["Mixture of Experts (MoE): Routing & Load Balancing", "Transformers", "Senior", "research", "Top-K gating, auxiliary loss vs auxiliary-loss-free balancing, and capacity factor."],
+      ["Ring Attention & Context Parallelism", "Transformers", "Niche", "research", "Distributing million-token sequences across GPUs with overlapped K/V ring communication."],
+      ["Multi-Head Latent Attention (MLA — DeepSeek)", "Transformers", "Niche", "research", "Low-rank joint compression of KV into a latent vector and decoupled RoPE."],
+      ["State Space Models: Mamba, S4 & Hybrid SSM-Transformers", "Transformers", "Niche", "research", "Linear-time recurrence with selective gating vs quadratic attention recall limits."],
+      ["Linear Attention & Sliding Window Attention (SWA)", "Transformers", "Senior", "research", "Kernelizing softmax vs local receptive fields with attention sinks."],
+      ["Attention Sinks & StreamingLLM", "Transformers", "Niche", "research", "Why preserving the first few initial tokens prevents perplexity explosion in infinite contexts."],
+      ["YaRN & RoPE Context Window Extension", "Transformers", "Niche", "research", "Frequency-aware NTK interpolation + temperature scaling beyond pretraining length."],
+      ["Differential Transformer & Gated Attention Variants", "Transformers", "Niche", "research", "Subtracting two softmax attention maps to cancel attention noise."],
+
+      // 5. LLMs, Pretraining & Post-Training
+      ["Tokenization: BPE, WordPiece, Unigram & Byte-Level", "LLMs & Training", "Core", "research", "Trade-offs between vocabulary size, compression ratio, multilingual fertility, and arithmetic quirks."],
+      ["Chinchilla Scaling Laws vs Over-Training for Inference", "LLMs & Training", "Core", "research", "Compute-optimal 20 tokens/param vs inference-optimal Llama-style over-training."],
+      ["Supervised Fine-Tuning (SFT) & Loss Masking", "LLMs & Training", "Core", "research", "Masking prompt tokens, packing sequences without cross-doc attention leaks, and NEFTune."],
+      ["LoRA, QLoRA, DoRA & Adapter Tuning", "LLMs & Training", "Core", "research", "Low-rank ΔW = BA math, rank/alpha choice, NF4 quantization, and zero inference overhead via merging."],
+      ["RLHF Pipeline: Reward Modeling & PPO", "LLMs & Training", "Core", "research", "Bradley-Terry preference loss, KL penalty to prevent reward hacking, and value network overhead."],
+      ["DPO (Direct Preference Optimization) vs PPO", "LLMs & Training", "Senior", "research", "Closed-form reward reparameterization, offline distribution shift, and length bias."],
+      ["GRPO (Group Relative Policy Optimization)", "LLMs & Training", "Senior", "research", "Removing the critic model by normalizing rewards across a sampled group (DeepSeek-R1 style)."],
+      ["RLVR (RL with Verifiable Rewards) for Reasoning", "LLMs & Training", "Senior", "research", "Using deterministic math/code checks vs noisy reward models for test-time reasoning emergence."],
+      ["Knowledge Distillation: Logit, Feature & Sequence-Level", "LLMs & Training", "Senior", "research", "Temperature-scaled soft targets and off-policy vs on-policy distillation."],
+      ["Catastrophic Forgetting & Continual Pretraining", "LLMs & Training", "Senior", "research", "Data replay mixtures, weight averaging (Model Soups), and EWC."],
+      ["Synthetic Data Pipelines & Model Collapse", "LLMs & Training", "Niche", "research", "Filtering, diversity collapse over recursive generations, and verifier-gated self-play."],
+      ["SimPO, KTO, ORPO & Reference-Free Preference Alignment", "LLMs & Training", "Niche", "research", "Comparing pairwise vs unpaired human feedback and length-normalized log-probs."],
+      ["Distributed Training: DDP, FSDP, ZeRO-1/2/3", "LLMs & Training", "Senior", "research", "Sharding optimizer states, gradients, and parameters; memory formulas per GPU."],
+      ["3D Parallelism: Data, Tensor (Megatron) & Pipeline", "LLMs & Training", "Senior", "research", "AllReduce vs AllGather vs P2P bubbles (1F1B schedule) and NVLink vs InfiniBand."],
+      ["Data Deduplication: MinHash LSH & Exact Substring", "LLMs & Training", "Niche", "research", "Why removing near-duplicates prevents memorization and improves perplexity."],
+      ["Loss Spikes & Z-Loss Stabilization in Pretraining", "LLMs & Training", "Niche", "research", "Diagnosing bad batches, router collapse, and logit drift via z-loss."],
+
+      // 6. RAG, Retrieval & Agents
+      ["Dense Retrieval vs Sparse (BM25) vs Hybrid Search", "RAG & Agents", "Core", "research", "Exact lexical matching vs semantic similarity, fused via Reciprocal Rank Fusion (RRF)."],
+      ["Bi-Encoders vs Cross-Encoders (Reranking)", "RAG & Agents", "Core", "research", "Offline vector indexing O(1) vs expensive joint token interaction for top-K precision."],
+      ["Approximate Nearest Neighbor (ANN): HNSW vs IVF vs PQ", "RAG & Agents", "Senior", "research", "Recall-latency-memory Pareto frontier in vector databases."],
+      ["Document Chunking Strategies & Late Chunking", "RAG & Agents", "Core", "research", "Fixed/overlap vs semantic vs hierarchical parent-child vs contextual retrieval headers."],
+      ["Query Transformation: HyDE, Multi-Query & Step-Back", "RAG & Agents", "Senior", "research", "Bridging the query-document asymmetry before hitting the retriever."],
+      ["Evaluating RAG: Retrieval vs Generation Metrics", "RAG & Agents", "Core", "research", "Recall@K, MRR, NDCG vs Faithfulness, Answer Relevance, and Context Precision (RAGAS)."],
+      ["Function Calling, Structured Outputs & Constrained Decoding", "RAG & Agents", "Core", "research", "Grammar/FSM token masking to guarantee valid JSON schemas without retries."],
+      ["Agentic Loops: ReAct, Plan-and-Execute & Reflexion", "RAG & Agents", "Core", "research", "Tool-error recovery, stopping criteria, token budget caps, and compounding failure rates."],
+      ["Long-Context LLMs vs RAG: When Each Wins", "RAG & Agents", "Core", "research", "Latency, cost, freshness, ACL permissions, and the lost-in-the-middle effect."],
+      ["Context Engineering & Memory Architectures for Agents", "RAG & Agents", "Senior", "research", "Compaction, episodic vs semantic memory, and scratchpad hygiene."],
+      ["ColBERT & Late Interaction Multi-Vector Retrieval", "RAG & Agents", "Niche", "research", "MaxSim token-level similarity bridging bi-encoder speed and cross-encoder accuracy."],
+      ["GraphRAG & Knowledge-Graph Augmented Retrieval", "RAG & Agents", "Niche", "research", "Community summaries and multi-hop global synthesis over entity graphs."],
+      ["MCP (Model Context Protocol) & Tool Sandboxing", "RAG & Agents", "Senior", "research", "Standardizing external tool schemas, permissions, and prompt-injection isolation."],
+      ["Agent Evaluation: Trajectory vs Final-State Evals", "RAG & Agents", "Senior", "research", "Why pass@k hides flakiness and how pass^k measures production reliability."],
+
+      // 7. LLM Inference & Systems Optimization
+      ["Prefill vs Decode Phases & Compute vs Memory Bound", "Inference & Perf", "Core", "research", "Arithmetic intensity and the GPU roofline model; why TTFT vs TPOT have different bottlenecks."],
+      ["Quantization: PTQ vs QAT, INT8, INT4, FP8", "Inference & Perf", "Core", "research", "Symmetric/asymmetric scaling, per-channel vs per-group, and activation outliers."],
+      ["GPTQ vs AWQ vs SmoothQuant", "Inference & Perf", "Senior", "research", "Hessian-guided weight rounding vs protecting salient weights vs migrating outlier scales."],
+      ["PagedAttention & Continuous (Iteration-Level) Batching", "Inference & Perf", "Senior", "research", "Eliminating KV cache fragmentation and head-of-line blocking (vLLM core ideas)."],
+      ["Speculative Decoding & Draft Model Acceptance", "Inference & Perf", "Senior", "research", "Lossless rejection sampling guaranteeing identical output distribution while cutting decode latency."],
+      ["Prefix Caching & RadixAttention", "Inference & Perf", "Senior", "research", "Reusing shared system prompts and multi-turn conversation KV blocks across requests."],
+      ["Disaggregated Prefill & Decode Serving", "Inference & Perf", "Niche", "research", "Separating compute-heavy prefill nodes from memory-bandwidth-heavy decode nodes."],
+      ["Tensor Parallelism vs Pipeline Parallelism for Serving", "Inference & Perf", "Senior", "research", "Latency vs throughput trade-offs under tight SLA targets."],
+      ["CUDA Kernel Fusion & Memory Hierarchy Basics", "Inference & Perf", "Senior", "research", "Fusing elementwise/norm/activation ops to avoid redundant HBM round-trips."],
+      ["Medusa, EAGLE & Self-Speculative Decoding", "Inference & Perf", "Niche", "research", "Predicting multiple future tokens using hidden states instead of a separate draft LLM."],
+      ["KV Cache Quantization (FP8 / INT4) & Eviction (H2O)", "Inference & Perf", "Niche", "research", "Compressing long-context memory without degrading needle-in-a-haystack recall."],
+
+      // 8. Computer Vision & Multimodal
+      ["CNN Fundamentals: Receptive Field, Stride, Dilated & Depthwise", "Vision & Multimodal", "Core", "research", "Compute savings of depthwise separable convolutions (MobileNet) vs standard convs."],
+      ["ResNet Skip Connections & Identity Mapping", "Vision & Multimodal", "Core", "research", "Why residual learning optimizes degradation of very deep networks."],
+      ["Vision Transformer (ViT): Patchification & Inductive Bias", "Vision & Multimodal", "Core", "research", "Lack of translation equivariance vs superior scaling at massive dataset sizes."],
+      ["Object Detection: Two-Stage (Faster R-CNN) vs YOLO vs DETR", "Vision & Multimodal", "Core", "research", "Anchors and NMS vs bipartite Hungarian matching in end-to-end transformers."],
+      ["Segmentation: U-Net, Mask R-CNN & SAM (Segment Anything)", "Vision & Multimodal", "Senior", "research", "Promptable encoders, skip-concatenation decoding, and IoU/Dice losses."],
+      ["CLIP & Contrastive Vision-Language Pretraining", "Vision & Multimodal", "Core", "research", "Symmetric InfoNCE loss, temperature τ, zero-shot classification, and modality gap."],
+      ["Diffusion Models: DDPM Forward/Reverse Process", "Vision & Multimodal", "Core", "research", "Predicting noise ε vs x0 vs velocity v, and the simplified MSE objective."],
+      ["Classifier-Free Guidance (CFG) & Sampling (DDIM/DPM)", "Vision & Multimodal", "Senior", "research", "Trading sample diversity for prompt fidelity; accelerating 1000 steps to ~20 steps."],
+      ["Latent Diffusion, VAEs & Diffusion Transformers (DiT)", "Vision & Multimodal", "Senior", "research", "Running diffusion in compressed perceptual latent space with adaLN-Zero conditioning."],
+      ["Flow Matching & Rectified Flow", "Vision & Multimodal", "Niche", "research", "Straightening probability paths for faster ODE inference vs curved SDE diffusion paths."],
+      ["DINOv2 & Self-Supervised Visual Representations", "Vision & Multimodal", "Niche", "research", "Self-distillation without labels yielding dense geometric & semantic features."],
+      ["Vision-Language Models (VLMs): Connector & Token Budgets", "Vision & Multimodal", "Senior", "research", "AnyRes dynamic patching, Q-Former vs MLP projector, and hallucination risks."],
+      ["3D Gaussian Splatting vs NeRF", "Vision & Multimodal", "Niche", "research", "Implicit ray-marched MLPs vs explicit differentiable anisotropic rasterization for real-time rendering."],
+      ["Consistency Models & One-Step Distillation", "Vision & Multimodal", "Niche", "research", "Mapping any noisy trajectory point directly to the clean origin."],
+
+      // 9. NLP, Speech & Embeddings
+      ["Word2Vec, GloVe & Contextualized Embeddings", "NLP & Speech", "Core", "research", "Static polysemy failure vs dynamic contextual representations."],
+      ["Contrastive Embedding Training & Hard Negative Mining", "NLP & Speech", "Senior", "research", "In-batch negatives, false-negative filtering, and InfoNCE temperature effects."],
+      ["Matryoshka Representation Learning (MRL)", "NLP & Speech", "Niche", "research", "Multi-scale loss enabling dimension truncation (e.g., 1536 → 256) with graceful recall drop."],
+      ["CTC Loss (Connectionist Temporal Classification) for ASR", "NLP & Speech", "Senior", "research", "Alignment-free sequence transcription using blank tokens and marginalizing paths."],
+      ["Whisper Architecture & Log-Mel Spectrograms", "NLP & Speech", "Senior", "research", "Multi-task weakly supervised encoder-decoder speech modeling and timestamp tokens."],
+      ["Neural Audio Codecs (EnCodec/RVQ) & Speech LLMs", "NLP & Speech", "Niche", "research", "Residual Vector Quantization turning continuous audio waveforms into discrete tokens."],
+      ["CRF (Conditional Random Fields) vs BiLSTM/Transformer Taggers", "NLP & Speech", "Niche", "research", "Joint label sequence constraints (e.g. valid BIO spans) via Viterbi decoding."],
+      ["Beam Search, Top-K, Top-P (Nucleus) & Min-P Sampling", "NLP & Speech", "Core", "research", "Diversity vs coherence, temperature scaling, and repetition penalties."],
+
+      // 10. MLOps, Evaluation & Production
+      ["Training-Serving Skew & Feature Stores", "MLOps & Prod", "Core", "research", "Offline batch vs online low-latency stores and point-in-time correctness joins."],
+      ["Data Drift, Concept Drift & Covariate Shift", "MLOps & Prod", "Core", "research", "Detecting shifts via PSI, KS test, and embedding centroid drift before labels arrive."],
+      ["Shadow Mode, Canary Releases & Champion-Challenger", "MLOps & Prod", "Core", "research", "Progressive rollout risk controls and automated rollback guardrails."],
+      ["Online A/B Testing, Guardrail Metrics & Interleaving", "MLOps & Prod", "Senior", "research", "Sensitivity gains of team-draft interleaving for search/ranking vs user-level splits."],
+      ["Offline vs Online Metric Misalignment", "MLOps & Prod", "Core", "research", "Why lower log-loss or higher NDCG can still drop revenue or retention."],
+      ["LLM-as-a-Judge: Biases & Calibration", "MLOps & Prod", "Senior", "research", "Mitigating position bias, verbosity bias, self-preference, and validating against human Cohen's κ."],
+      ["Data Versioning, Lineage & Reproducible Training", "MLOps & Prod", "Core", "research", "Deterministic seeds, dataset snapshots, artifact registries, and regression eval suites."],
+      ["Human-in-the-Loop & Active Learning Loops", "MLOps & Prod", "Senior", "research", "Uncertainty sampling, query-by-committee, and label noise mitigation (Confident Learning)."],
+      ["Latency Budgeting, Fallback Models & Graceful Degradation", "MLOps & Prod", "Senior", "research", "Circuit breakers, semantic caching, and small-model routing under traffic spikes."],
+      ["Bandit-Based Traffic Allocation vs Fixed A/B", "MLOps & Prod", "Niche", "research", "Regret minimization vs statistical inference power in short-lived campaigns."],
+
+      // 11. Recommender Systems, Search & RL
+      ["Collaborative Filtering, Matrix Factorization & ALS", "RecSys & RL", "Core", "research", "Cold-start problem, implicit feedback confidence weights, and popularity bias."],
+      ["Two-Tower Retrieval Architecture & In-Batch Negative Bias", "RecSys & RL", "Core", "research", "LogQ correction for sampling bias and decoupling user/item tower freshness."],
+      ["Multi-Stage Ranking Funnel: Retrieval → Pre-Rank → Rank → Re-Rank", "RecSys & RL", "Core", "research", "Balancing compute budgets across millions → thousands → hundreds → dozens."],
+      ["Learning to Rank: Pointwise, Pairwise & Listwise (LambdaMART)", "RecSys & RL", "Senior", "research", "Optimizing non-differentiable NDCG via pairwise gradient weighting."],
+      ["Multi-Task Learning (MMoE / PLE) in RecSys", "RecSys & RL", "Senior", "research", "Predicting CTR, dwell time, and shares together while avoiding negative transfer."],
+      ["Position Bias & Inverse Propensity Scoring (IPS)", "RecSys & RL", "Senior", "research", "Debiasing logged click data when top slots always get more exposure."],
+      ["Multi-Armed Bandits: ε-greedy, UCB & Thompson Sampling", "RecSys & RL", "Core", "research", "Exploration-exploitation trade-off and contextual bandits (LinUCB)."],
+      ["MDPs, Bellman Equations, Value Iteration & Policy Gradient", "RecSys & RL", "Core", "research", "Model-based vs model-free, on-policy vs off-policy, and credit assignment."],
+      ["Q-Learning, DQN & Overestimation Bias (Double DQN)", "RecSys & RL", "Senior", "research", "Experience replay, target networks, and decoupling action selection from evaluation."],
+      ["Actor-Critic, GAE (Generalized Advantage Estimation) & PPO", "RecSys & RL", "Senior", "research", "Bias-variance trade-off via λ and clipped surrogate objective for stable updates."],
+      ["Offline RL & Conservative Q-Learning (CQL)", "RecSys & RL", "Niche", "research", "Preventing out-of-distribution action value overestimation with static logs."],
+      ["Dueling Networks & Distributional RL (C51 / QR-DQN)", "RecSys & RL", "Niche", "research", "Learning the full return distribution instead of just the expected value."],
+
+      // 12. Niche, Safety, Causal & Frontier
+      ["Causal Inference: ATE, Confounders, Colliders & Do-Calculus", "Niche & Frontier", "Senior", "research", "Why conditioning on a collider creates spurious correlation; backdoor criterion."],
+      ["Uplift Modeling & Double/Debiased ML (DML)", "Niche & Frontier", "Niche", "research", "Targeting 'persuadables' rather than 'sure things' using heterogeneous treatment effects."],
+      ["Conformal Prediction & Distribution-Free Coverage", "Niche & Frontier", "Niche", "research", "Constructing finite-sample valid prediction sets under exchangeability."],
+      ["Mechanistic Interpretability & Induction Heads", "Niche & Frontier", "Niche", "research", "How two-layer attention circuits enable in-context learning and copying."],
+      ["Superposition, Polysemanticity & Sparse Autoencoders (SAEs)", "Niche & Frontier", "Niche", "research", "Decomposing dense hidden activations into monosemantic interpretable features."],
+      ["Prompt Injection, Indirect Injection & Jailbreaking Defenses", "Niche & Frontier", "Senior", "research", "Separating instruction and data planes, dual-LLM checks, and privilege minimization."],
+      ["Sycophancy, Reward Hacking & Specification Gaming", "Niche & Frontier", "Senior", "research", "How human preference tuning amplifies flattery and superficial agreement."],
+      ["Differential Privacy & DP-SGD", "Niche & Frontier", "Niche", "research", "Per-sample gradient clipping, calibrated Gaussian noise, and (ε, δ) privacy budgets."],
+      ["Federated Learning & Non-IID Aggregation (FedAvg)", "Niche & Frontier", "Niche", "research", "Client drift under heterogeneous devices and secure aggregation."],
+      ["Model Editing (ROME / MEMIT) & Machine Unlearning", "Niche & Frontier", "Niche", "research", "Surgical rank-one updates vs proving a specific training record was forgotten."],
+      ["Test-Time Compute Scaling & Best-of-N / MCTS", "Niche & Frontier", "Senior", "research", "Process reward models (PRMs) vs outcome reward models (ORMs) during search."],
+      ["World Models & Joint-Embedding Predictive Architecture (JEPA)", "Niche & Frontier", "Niche", "research", "Predicting abstract latent states instead of wasted pixel-level reconstruction."],
+      ["Hallucination Detection: Semantic Entropy & Self-Consistency", "Niche & Frontier", "Niche", "research", "Measuring uncertainty across meaning clusters rather than raw token probabilities."],
+      ["Watermarking LLM Outputs (Green/Red Token Lists)", "Niche & Frontier", "Niche", "research", "Biasing logit sampling pseudo-randomly so statistical detection survives paraphrasing."],
+      ["Adversarial Examples (FGSM / PGD) & Robustness", "Niche & Frontier", "Niche", "research", "Small L∞ perturbations, transferability, and accuracy-robustness trade-offs."],
+      ["Fairness Definitions & Impossibility Theorem", "Niche & Frontier", "Senior", "research", "Demographic parity vs equalized odds vs calibration—why they mathematically conflict."],
+      ["Uncertainty Quantification: MC Dropout vs Deep Ensembles", "Niche & Frontier", "Senior", "research", "Aleatoric (irreducible data noise) vs epistemic (model ignorance) uncertainty."],
+      ["Spectral Bias of Neural Networks & Fourier Features", "Niche & Frontier", "Niche", "research", "Why MLPs learn low frequencies first and how positional encodings fix high-frequency fitting."],
+      ["Hyperparameter Tuning: Grid vs Random vs Hyperband/BOHB", "Niche & Frontier", "Senior", "research", "Successive halving for cheap early pruning of poor configurations."],
+      ["Synthetic Evaluation Data & Data Contamination Detection", "Niche & Frontier", "Senior", "research", "Detecting benchmark leakage using n-gram overlap, canary strings, and perplexity gaps."],
+
+      // ================= IMPROMPTU DRILLS (Interview Simulation) =================
+      // ML System Design
+      ["Design a real-time fraud detection system for card payments", "ML System Design", "Core", "impromptu", "Cover extreme imbalance, <50ms latency, graph/velocity features, rules fallback, and delayed chargeback labels."],
+      ["Design a short-form video feed recommender (TikTok/Reels style)", "ML System Design", "Core", "impromptu", "Two-tower retrieval, multi-task ranker (watch time/skip/share), freshness, cold-start, and diversity."],
+      ["Design an enterprise RAG assistant with strict ACL permissions", "ML System Design", "Core", "impromptu", "Document-level auth filtering pre-retrieval, hybrid search, citation grounding, and eval harness."],
+      ["Design a semantic e-commerce search & autocomplete engine", "ML System Design", "Senior", "impromptu", "Typo tolerance, lexical+dense hybrid, query intent, business constraints, and interleaving tests."],
+      ["Design an automated content moderation pipeline for images & text", "ML System Design", "Senior", "impromptu", "Tiered precision/recall cascade, human review queue, adversarial drift, and active learning."],
+      ["Design a dynamic ETA prediction system for food delivery", "ML System Design", "Senior", "impromptu", "Decompose prep + pickup + transit, quantile loss for p90 promises, and real-time traffic features."],
+      ["Design a ride-sharing surge pricing & matching ML system", "ML System Design", "Senior", "impromptu", "Spatial-temporal forecasting, supply/demand elasticity, causal uplift, and fairness guardrails."],
+      ["Design an LLM code-completion copilot with sub-200ms latency", "ML System Design", "Senior", "impromptu", "Fill-in-the-middle (FIM), prefix KV caching, speculative decoding, and accept-rate online metric."],
+      ["Design a deduplication & near-duplicate detection system for web crawl", "ML System Design", "Niche", "impromptu", "SimHash/MinHash LSH, scale to billions of docs, false-positive trade-offs."],
+      ["Design a personalized notification timing & throttling engine", "ML System Design", "Senior", "impromptu", "Uplift modeling, opt-out guardrail metric, bandits, and frequency capping."],
+      ["Design a medical triage symptom-checker with strict safety bounds", "ML System Design", "Niche", "impromptu", "High-recall escalation, conformal prediction / abstention, calibration, and regulatory audit logs."],
+      ["Design an anomaly detection pipeline for cloud microservice metrics", "ML System Design", "Core", "impromptu", "Seasonality decomposition, alert fatigue control, multivariate correlation, and feedback labels."],
+      ["Design a voice-to-voice real-time customer support agent", "ML System Design", "Senior", "impromptu", "VAD/barge-in handling, streaming ASR→LLM→TTS latency budget, tool guardrails, escalation."],
+      ["Design a visual similarity ('Shop the Look') reverse image search", "ML System Design", "Core", "impromptu", "Object detection crop, contrastive embedding, HNSW index, and cold-start catalog ingestion."],
+      ["Design a multi-tenant LLM gateway with routing & cost caps", "ML System Design", "Senior", "impromptu", "Semantic caching, complexity router (small vs frontier model), rate limiting, and fallback chains."],
+
+      // Debugging & Production Incidents
+      ["Your training loss drops cleanly, but validation loss explodes on epoch 3", "Debugging & Cases", "Core", "impromptu", "Walk through overfitting, leakage checks, LR/weight decay, augmentation, and data distribution shifts."],
+      ["Your deployed CTR model dropped 8% overnight with zero code deploys", "Debugging & Cases", "Core", "impromptu", "Triage logging bugs, upstream feature nulls, seasonality, competitor shifts, and covariate drift."],
+      ["Offline NDCG jumped +6%, but your online A/B test is flat or negative", "Debugging & Cases", "Core", "impromptu", "Discuss novelty/position bias, proxy metric mismatch, latency regression, and train-serving skew."],
+      ["Your LLM RAG bot started hallucinating facts despite great retrieval recall", "Debugging & Cases", "Core", "impromptu", "Check chunk ordering, lost-in-the-middle, prompt conflicts, temperature, and grounding citations."],
+      ["Your multi-GPU FSDP training run suddenly slows down by 4x mid-run", "Debugging & Cases", "Senior", "impromptu", "Diagnose straggler GPUs, thermal throttling, NVLink/network degradation, dataloader stalls, GC pauses."],
+      ["Your fraud model gets 99.8% accuracy in staging—why should you be suspicious?", "Debugging & Cases", "Core", "impromptu", "Class imbalance baseline, target leakage, post-outcome features, and time-split violation."],
+      ["Fine-tuning an LLM on your domain data made it worse at following instructions", "Debugging & Cases", "Senior", "impromptu", "Catastrophic forgetting, mixing general instruction replay, LR too high, poor loss masking."],
+      ["Your model's inference p99 latency tripled while median latency stayed flat", "Debugging & Cases", "Senior", "impromptu", "Prompt-length outliers, KV cache exhaustion/preemption, batching queue spikes, GC/cold starts."],
+      ["A feature has massive SHAP importance offline, yet removing it barely hurts online", "Debugging & Cases", "Senior", "impromptu", "Redundant correlated features, delayed/stale online computation, or cohort confounding."],
+      ["Users complain your AI agent gets stuck in infinite tool-call loops", "Debugging & Cases", "Core", "impromptu", "Poor error messages, missing step budgets, state deduplication, and explicit circuit breakers."],
+      ["Loss suddenly turns NaN at step 12,400 during pretraining", "Debugging & Cases", "Senior", "impromptu", "Exploding logits, FP16 overflow, bad corrupted token batch, division by zero in custom op, norm eps."],
+      ["Quantizing your LLM from FP16 to INT4 destroyed math accuracy but kept chat fluent", "Debugging & Cases", "Niche", "impromptu", "Outlier channels/salient weights, reasoning sensitivity to small logit errors, calibration set mismatch."],
+
+      // Trade-offs & Judgment
+      ["When would you pick XGBoost over a fine-tuned Transformer?", "Trade-offs", "Core", "impromptu", "Tabular data, <100k rows, tight CPU latency, missingness, interpretability, maintenance cost."],
+      ["When should you use RAG instead of fine-tuning an LLM?", "Trade-offs", "Core", "impromptu", "Dynamic facts, source citations, ACL permissions vs teaching style, format, or domain syntax."],
+      ["Explain a Transformer to a product manager in 60 seconds", "Trade-offs", "Core", "impromptu", "No matrix math—use analogies about looking at relevant words together and parallel reading."],
+      ["Precision vs Recall: pick three real products and justify the bias", "Trade-offs", "Core", "impromptu", "Compare cancer screening, spam filtering, and child-safety or credit approval."],
+      ["Why isn't bigger always better for production LLMs?", "Trade-offs", "Core", "impromptu", "TTFT/TPOT budgets, COGS per million tokens, energy, privacy/on-device, and task specialization."],
+      ["Build vs buy: when do you self-host open-weights vs call a closed API?", "Trade-offs", "Senior", "impromptu", "Volume break-even, data residency, customization/LoRA, eval stability, and engineering headcount."],
+      ["Convince a skeptic why you need an offline eval set before shipping prompts", "Trade-offs", "Core", "impromptu", "Vibe-checks don't scale; regressions hide in edge cases; prompt edits shift failure modes silently."],
+      ["When does RL (PPO/GRPO) actually beat Supervised Fine-Tuning?", "Trade-offs", "Senior", "impromptu", "Hard-to-demonstrate but easy-to-verify tasks, exploring beyond SFT teacher ceiling, multi-step credit."],
+      ["Explain the difference between correlation, causation, and lift to leadership", "Trade-offs", "Core", "impromptu", "Give a marketing coupon or retention example that avoids wasted spend."],
+      ["When is a simple heuristic or rule engine better than ML?", "Trade-offs", "Core", "impromptu", "Cold-start, deterministic compliance rules, low data volume, zero debug cost, baseline benchmark."],
+      ["Single large agent vs multi-agent orchestration: which fails less?", "Trade-offs", "Senior", "impromptu", "Latency multiplication, context handoff loss, harder tracing vs narrow toolsets and separation of concerns."],
+      ["Why do synthetic benchmarks saturate so fast, and what should teams measure instead?", "Trade-offs", "Senior", "impromptu", "Contamination, narrow formatting, Goodhart's law vs task-specific production telemetry."],
+
+      // Career, Research & Behavioral
+      ["Walk me through an ML project where your first hypothesis completely failed", "Behavioral & Pitch", "Core", "impromptu", "Frame the assumption, evidence that broke it, how you pivoted cleanly, and what you kept."],
+      ["Tell me about a time you chose a simpler model over a cooler one", "Behavioral & Pitch", "Core", "impromptu", "Emphasize business impact, speed to ship, operational reliability, and knowing when to upgrade."],
+      ["How do you stay current with AI/ML papers without drowning in noise?", "Behavioral & Pitch", "Core", "impromptu", "Signal filters, implementing core ideas, tracking failure modes vs hype claims."],
+      ["Describe a time you had to kill a model that had great offline metrics", "Behavioral & Pitch", "Senior", "impromptu", "How you caught the online/ethical/latency flaw and aligned stakeholders around data."],
+      ["How do you communicate model uncertainty and failure rates to non-technical teams?", "Behavioral & Pitch", "Core", "impromptu", "Concrete error buckets, human fallback workflows, confidence thresholds rather than raw F1."],
+      ["Pitch a recent ML paper you read and critique its biggest weakness", "Behavioral & Pitch", "Senior", "impromptu", "State the problem, core delta, headline result, and an ablation/scaling/eval limitation."],
+      ["Tell me about a tricky data-quality issue that changed the whole project", "Behavioral & Pitch", "Core", "impromptu", "How you discovered it, quantified its blast radius, and built automated guards."],
+      ["How do you prioritize which AI/ML problem a team should NOT build?", "Behavioral & Pitch", "Senior", "impromptu", "Feasibility, data flywheel, baseline ROI, and non-ML alternatives."]
+    ];
+
+    // Hydrate stable IDs
+    const BUILTIN_TOPICS = RAW_TOPICS.map((row, idx) => ({
+      id: `bi_${idx}`,
+      title: row[0],
+      category: row[1],
+      tier: row[2],
+      mode: row[3], // 'research' | 'impromptu'
+      hint: row[4],
+      builtin: true
+    }));
+
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'unprompted_ml_state_v1';
+
+    const DEFAULT_STATE = {
+      theme: 'dark',
+      sound: true,
+      mode: 'research', // 'research' | 'impromptu'
+      researchMinutes: 10,
+      prepSeconds: 30,
+      speakMinutes: 2,
+      skipMastered: true,
+      topicStatus: {}, // id -> 'mastered' | 'review' | 'blank' | 'ignored'
+      bookmarks: {},   // id -> true
+      history: [],     // { id, title, category, tier, mode, rating, notes, date, spokenSec }
+      customLists: []  // { id, name, mode, items: string[], createdAt }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(DEFAULT_STATE), ...parsed };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors in restricted contexts
+      }
+    }
+
+    let state = loadState();
+
+    // Runtime (ephemeral) UI state
+    let currentView = 'practice';
+    let currentTopic = null;
+    let activeCustomListId = null; // or '__BOOKMARKS__'
+    let phase = 'idle'; // 'idle' | 'drawn' | 'researching' | 'prepping' | 'ready_to_speak' | 'speaking' | 'review'
+    let timerInterval = null;
+    let timerRemaining = 0;
+    let timerTotal = 0;
+    let timerPaused = false;
+    let hintVisible = false;
+    let libModeFilter = 'research';
+    let pendingConfirmAction = null;
+
+    // Audio recorder runtime
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let audioObjectUrl = null;
+    let audioCtx = null;
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function showToast(msg) {
+      const el = $('toast');
+      $('toastText').textContent = msg;
+      el.classList.remove('hidden-strict');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden-strict'), 2400);
+    }
+
+    function openConfirm(title, desc, onConfirm) {
+      $('confirmTitle').textContent = title;
+      $('confirmDesc').textContent = desc;
+      pendingConfirmAction = onConfirm;
+      $('confirmModal').classList.remove('hidden-strict');
+    }
+
+    function playChime(type = 'done') {
+      if (!state.sound) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const freqs = type === 'done' ? [523.25, 659.25, 783.99] : [440];
+        freqs.forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + i * 0.12);
+          gain.gain.setValueAtTime(0.08, now + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.12 + 0.45);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.12);
+          osc.stop(now + i * 0.12 + 0.46);
+        });
+      } catch (e) {}
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function tierBadgeClasses(tier) {
+      if (tier === 'Core') return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-900/60';
+      if (tier === 'Senior') return 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-900/60';
+      return 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-900/60';
+    }
+
+    function tierLabel(tier) {
+      if (tier === 'Core') return 'Must-Know Core';
+      if (tier === 'Senior') return 'Senior / Deep';
+      if (tier === 'Niche') return 'Niche / Frontier';
+      return 'Custom';
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      if (state.theme === 'dark') {
+        html.classList.add('dark');
+        $('themeToggle').innerHTML = '<i data-lucide="sun" class="w-4 h-4"></i>';
+      } else {
+        html.classList.remove('dark');
+        $('themeToggle').innerHTML = '<i data-lucide="moon" class="w-4 h-4"></i>';
+      }
+      $('soundToggle').innerHTML = state.sound
+        ? '<i data-lucide="volume-2" class="w-4 h-4"></i>'
+        : '<i data-lucide="volume-x" class="w-4 h-4 opacity-60"></i>';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // POOL & FILTERING
+    // =========================================================================
+    function getCategoriesForMode(mode) {
+      const set = new Set();
+      BUILTIN_TOPICS.forEach((t) => {
+        if (mode === 'ALL' || t.mode === mode) set.add(t.category);
+      });
+      return Array.from(set);
+    }
+
+    function populateCategoryDropdowns() {
+      const pSel = $('practiceCategory');
+      const prevP = pSel.value;
+      const pCats = getCategoriesForMode(state.mode);
+      pSel.innerHTML = `<option value="ALL">All ${state.mode === 'research' ? 'AI/ML fields' : 'drill types'}</option>` +
+        pCats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      if (pCats.includes(prevP)) pSel.value = prevP;
+
+      const lSel = $('libCategory');
+      const prevL = lSel.value;
+      const lCats = getCategoriesForMode(libModeFilter);
+      lSel.innerHTML = `<option value="ALL">All Categories</option>` +
+        lCats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      if (lCats.includes(prevL)) lSel.value = prevL;
+    }
+
+    function getPracticePool() {
+      let base = [];
+      if (activeCustomListId === '__BOOKMARKS__') {
+        base = BUILTIN_TOPICS.filter((t) => !!state.bookmarks[t.id]);
+      } else if (activeCustomListId) {
+        const list = state.customLists.find((l) => l.id === activeCustomListId);
+        if (list) {
+          base = list.items.map((title, i) => ({
+            id: `cl_${list.id}_${i}`,
+            title,
+            category: list.name,
+            tier: 'Custom',
+            mode: list.mode,
+            hint: 'Custom topic from your saved list.',
+            builtin: false
+          }));
+        }
+      } else {
+        const cat = $('practiceCategory').value;
+        const tier = $('practiceTier').value;
+        base = BUILTIN_TOPICS.filter((t) => {
+          if (t.mode !== state.mode) return false;
+          if (cat !== 'ALL' && t.category !== cat) return false;
+          if (tier !== 'ALL' && t.tier !== tier) return false;
+          return true;
+        });
+      }
+
+      if (state.skipMastered) {
+        return base.filter((t) => {
+          const st = state.topicStatus[t.id];
+          return st !== 'mastered' && st !== 'ignored';
+        });
+      }
+      return base;
+    }
+
+    function updatePoolBadge() {
+      const pool = getPracticePool();
+      $('poolCountBadge').textContent = `${pool.length} available`;
+      const banner = $('activeListBanner');
+      if (activeCustomListId === '__BOOKMARKS__') {
+        $('activeListName').textContent = 'Bookmarked Topics';
+        banner.classList.remove('hidden-strict');
+      } else if (activeCustomListId) {
+        const list = state.customLists.find((l) => l.id === activeCustomListId);
+        if (list) {
+          $('activeListName').textContent = list.name;
+          banner.classList.remove('hidden-strict');
+        } else {
+          activeCustomListId = null;
+          banner.classList.add('hidden-strict');
+        }
+      } else {
+        banner.classList.add('hidden-strict');
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION
+    // =========================================================================
+    function switchView(view) {
+      currentView = view;
+      ['practice', 'library', 'history', 'lists'].forEach((v) => {
+        $(`view-${v}`).classList.toggle('hidden-strict', v !== view);
+      });
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.nav === view;
+        btn.className = active
+          ? 'nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap bg-paper-200/80 dark:bg-slate-800 text-ink-900 dark:text-white transition-colors'
+          : 'nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap text-ink-600 dark:text-slate-400 hover:bg-paper-200/50 dark:hover:bg-slate-800/60 transition-colors';
+      });
+      if (view === 'library') renderLibrary();
+      if (view === 'history') renderHistory();
+      if (view === 'lists') renderLists();
+      if (view === 'practice') { updatePoolBadge(); updateStats(); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // TIMER & PRACTICE FLOW
+    // =========================================================================
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerPaused = false;
+    }
+
+    function startCountdown(seconds, onComplete) {
+      stopTimer();
+      timerTotal = Math.max(1, seconds);
+      timerRemaining = seconds;
+      timerPaused = false;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (timerPaused) return;
+        timerRemaining -= 1;
+        updateTimerUI();
+        if (timerRemaining <= 0) {
+          stopTimer();
+          playChime('done');
+          onComplete();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      $('timerDisplay').textContent = formatTime(timerRemaining);
+      const circumference = 326.73;
+      const ratio = timerTotal > 0 ? Math.max(0, timerRemaining / timerTotal) : 0;
+      $('timerRing').style.strokeDashoffset = String(circumference * (1 - ratio));
+    }
+
+    function clearNotesInputs() {
+      $('noteDef').value = '';
+      $('noteMath').value = '';
+      $('noteExample').value = '';
+      $('noteCaveat').value = '';
+    }
+
+    function getCurrentNotes() {
+      return {
+        def: $('noteDef').value.trim(),
+        math: $('noteMath').value.trim(),
+        example: $('noteExample').value.trim(),
+        caveat: $('noteCaveat').value.trim()
+      };
+    }
+
+    function renderPracticeUI() {
+      // Mode switcher styles
+      const isRes = state.mode === 'research';
+      $('modeResearchBtn').className = isRes
+        ? 'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-white dark:bg-slate-900 text-ink-900 dark:text-white shadow-sm transition-all'
+        : 'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-ink-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition-all';
+      $('modeImpromptuBtn').className = !isRes
+        ? 'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-white dark:bg-slate-900 text-ink-900 dark:text-white shadow-sm transition-all'
+        : 'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-ink-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition-all';
+
+      $('modeSubtitle').textContent = isRes
+        ? "Draw an AI/ML concept, research it on a timer, close your notes, then explain it like you're in an interview."
+        : "Draw a real ML system design, debugging, or trade-off question and practice a crisp, structured answer under pressure.";
+
+      $('researchDurationWrap').classList.toggle('hidden-strict', !isRes);
+      $('prepDurationWrap').classList.toggle('hidden-strict', isRes);
+
+      // Cues text
+      if (isRes) {
+        $('cue1Title').textContent = '1. Intuition';
+        $('cue1Desc').textContent = 'Plain definition';
+        $('cue2Title').textContent = '2. Mechanics';
+        $('cue2Desc').textContent = 'Math & trade-offs';
+        $('cue3Title').textContent = '3. Production';
+        $('cue3Desc').textContent = 'Caveat & real use';
+      } else {
+        $('cue1Title').textContent = '1. What?';
+        $('cue1Desc').textContent = 'Frame & constraints';
+        $('cue2Title').textContent = '2. So what?';
+        $('cue2Desc').textContent = 'Core approach & trade-off';
+        $('cue3Title').textContent = '3. Now what?';
+        $('cue3Desc').textContent = 'Metrics & edge cases';
+      }
+
+      // Reset visibilities
+      $('topicActionRow').classList.toggle('hidden-strict', !currentTopic || phase === 'review');
+      $('timerPanel').classList.add('hidden-strict');
+      $('speakingCues').classList.add('hidden-strict');
+      $('curtainPanel').classList.add('hidden-strict');
+      $('notesPanel').classList.add('hidden-strict');
+      $('pauseBtn').classList.add('hidden-strict');
+      $('skipPhaseBtn').classList.add('hidden-strict');
+      $('recorderPanel').classList.add('hidden-strict');
+      $('reviewPanel').classList.add('hidden-strict');
+      $('primaryPhaseBtn').classList.remove('hidden-strict');
+      $('primaryPhaseBtn').disabled = false;
+
+      // Topic title & meta
+      if (currentTopic) {
+        $('topicTitle').textContent = currentTopic.title;
+        const st = state.topicStatus[currentTopic.id];
+        let statusHtml = '';
+        if (st === 'mastered') statusHtml = `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Mastered</span>`;
+        if (st === 'review') statusHtml = `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">Review</span>`;
+        if (st === 'blank') statusHtml = `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">Gap</span>`;
+        $('topicMetaBadges').innerHTML = `
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-paper-100 dark:bg-slate-800 text-ink-700 dark:text-slate-300 border border-paper-200 dark:border-slate-700">${escapeHtml(currentTopic.category)}</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${tierBadgeClasses(currentTopic.tier)}">${escapeHtml(tierLabel(currentTopic.tier))}</span>
+          ${statusHtml}
+        `;
+        const isBm = !!state.bookmarks[currentTopic.id];
+        $('bookmarkTopicBtn').innerHTML = `<i data-lucide="bookmark" class="w-3.5 h-3.5 ${isBm ? 'fill-current text-accent-600 dark:text-blue-400' : ''}"></i><span>${isBm ? 'Bookmarked' : 'Bookmark'}</span>`;
+        $('topicHint').textContent = currentTopic.hint || '';
+        $('topicHint').classList.toggle('hidden-strict', !hintVisible || !currentTopic.hint);
+        $('toggleHintLabel').textContent = hintVisible ? 'Hide interview angle' : 'Show interview angle';
+        $('drawBtnLabel').textContent = 'Draw another';
+      } else {
+        $('topicTitle').textContent = isRes ? 'Draw it. Research it. Explain it.' : 'Think fast. Structure clearly.';
+        $('topicMetaBadges').innerHTML = '';
+        $('topicHint').classList.add('hidden-strict');
+        $('drawBtnLabel').textContent = 'Draw a topic';
+      }
+
+      // Phase-specific UI
+      const dot = $('phaseDot');
+      const label = $('phaseLabel');
+
+      if (phase === 'idle' || phase === 'drawn') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        label.textContent = phase === 'idle' ? 'Ready' : 'Topic Drawn';
+        if (isRes) {
+          $('primaryPhaseBtnLabel').textContent = `Research for ${state.researchMinutes} min`;
+        } else {
+          $('primaryPhaseBtnLabel').textContent = state.prepSeconds > 0
+            ? `Start (${state.prepSeconds}s prep)`
+            : `Speak for ${state.speakMinutes} min`;
+        }
+      } else if (phase === 'researching') {
+        dot.className = 'w-2 h-2 rounded-full bg-accent-500 animate-pulse';
+        label.textContent = 'Deep Researching';
+        $('timerSubLabel').textContent = 'Research';
+        $('timerRing').setAttribute('class', 'text-accent-600 dark:text-accent-500 ring-transition');
+        $('timerPanel').classList.remove('hidden-strict');
+        $('notesPanel').classList.remove('hidden-strict');
+        $('primaryPhaseBtn').classList.add('hidden-strict');
+        $('pauseBtn').classList.remove('hidden-strict');
+        $('pauseBtnLabel').textContent = timerPaused ? 'Resume' : 'Pause';
+        $('skipPhaseBtn').classList.remove('hidden-strict');
+        $('skipPhaseBtnLabel').textContent = 'Done researching';
+      } else if (phase === 'prepping') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+        label.textContent = 'Silent Prep';
+        $('timerSubLabel').textContent = 'Prep';
+        $('timerRing').setAttribute('class', 'text-amber-500 ring-transition');
+        $('timerPanel').classList.remove('hidden-strict');
+        $('speakingCues').classList.remove('hidden-strict');
+        $('primaryPhaseBtn').classList.add('hidden-strict');
+        $('pauseBtn').classList.remove('hidden-strict');
+        $('pauseBtnLabel').textContent = timerPaused ? 'Resume' : 'Pause';
+        $('skipPhaseBtn').classList.remove('hidden-strict');
+        $('skipPhaseBtnLabel').textContent = 'Start speaking now';
+      } else if (phase === 'ready_to_speak') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        label.textContent = 'Notes Closed — Ready';
+        $('curtainPanel').classList.remove('hidden-strict');
+        $('recorderPanel').classList.remove('hidden-strict');
+        $('primaryPhaseBtnLabel').textContent = `Start speaking (${state.speakMinutes}m)`;
+      } else if (phase === 'speaking') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500 animate-pulse';
+        label.textContent = 'Explaining Aloud';
+        $('timerSubLabel').textContent = 'Speaking';
+        $('timerRing').setAttribute('class', 'text-rose-500 ring-transition');
+        $('timerPanel').classList.remove('hidden-strict');
+        $('speakingCues').classList.remove('hidden-strict');
+        $('recorderPanel').classList.remove('hidden-strict');
+        $('primaryPhaseBtn').classList.add('hidden-strict');
+        $('pauseBtn').classList.remove('hidden-strict');
+        $('pauseBtnLabel').textContent = timerPaused ? 'Resume' : 'Pause';
+        $('skipPhaseBtn').classList.remove('hidden-strict');
+        $('skipPhaseBtnLabel').textContent = 'Finish explanation';
+      } else if (phase === 'review') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        label.textContent = 'Round Complete';
+        $('reviewPanel').classList.remove('hidden-strict');
+        $('recorderPanel').classList.remove('hidden-strict');
+        $('primaryPhaseBtn').classList.add('hidden-strict');
+
+        const notes = getCurrentNotes();
+        const hasNotes = notes.def || notes.math || notes.example || notes.caveat;
+        const notesBox = $('savedNotesReveal');
+        if (hasNotes) {
+          notesBox.classList.remove('hidden-strict');
+          notesBox.innerHTML = `<div class="font-semibold text-ink-700 dark:text-slate-200 mb-1">Your 4-line notes (compare against what you said):</div>` +
+            (notes.def ? `<div><strong>Definition:</strong> ${escapeHtml(notes.def)}</div>` : '') +
+            (notes.math ? `<div><strong>Mechanism:</strong> ${escapeHtml(notes.math)}</div>` : '') +
+            (notes.example ? `<div><strong>Example:</strong> ${escapeHtml(notes.example)}</div>` : '') +
+            (notes.caveat ? `<div><strong>Caveat:</strong> ${escapeHtml(notes.caveat)}</div>` : '');
+        } else {
+          notesBox.classList.add('hidden-strict');
+        }
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function drawRandomTopic() {
+      stopTimer();
+      const pool = getPracticePool();
+      if (pool.length === 0) {
+        showToast('No topics left in this filter — uncheck "Skip mastered" or change filters.');
+        return;
+      }
+      let next;
+      if (pool.length === 1) {
+        next = pool[0];
+      } else {
+        const candidates = currentTopic ? pool.filter((t) => t.id !== currentTopic.id) : pool;
+        next = candidates[Math.floor(Math.random() * candidates.length)];
+      }
+      currentTopic = next;
+      hintVisible = false;
+      phase = 'drawn';
+      clearNotesInputs();
+      resetRecorderUI();
+      playChime('draw');
+
+      const stage = $('topicStage');
+      stage.classList.remove('animate-draw');
+      void stage.offsetWidth;
+      stage.classList.add('animate-draw');
+
+      renderPracticeUI();
+      updatePoolBadge();
+    }
+
+    function loadTopicIntoPractice(topic) {
+      stopTimer();
+      state.mode = topic.mode;
+      saveState();
+      populateCategoryDropdowns();
+      currentTopic = topic;
+      hintVisible = false;
+      phase = 'drawn';
+      clearNotesInputs();
+      resetRecorderUI();
+      switchView('practice');
+      renderPracticeUI();
+    }
+
+    function handlePrimaryPhaseAction() {
+      if (!currentTopic) {
+        drawRandomTopic();
+        if (!currentTopic) return;
+      }
+      if (phase === 'idle' || phase === 'drawn') {
+        if (state.mode === 'research') {
+          phase = 'researching';
+          renderPracticeUI();
+          startCountdown(state.researchMinutes * 60, () => {
+            phase = 'ready_to_speak';
+            renderPracticeUI();
+          });
+        } else if (state.prepSeconds > 0) {
+          phase = 'prepping';
+          renderPracticeUI();
+          startCountdown(state.prepSeconds, () => {
+            phase = 'speaking';
+            renderPracticeUI();
+            startCountdown(state.speakMinutes * 60, () => {
+              phase = 'review';
+              renderPracticeUI();
+            });
+          });
+        } else {
+          phase = 'speaking';
+          renderPracticeUI();
+          startCountdown(state.speakMinutes * 60, () => {
+            phase = 'review';
+            renderPracticeUI();
+          });
+        }
+      } else if (phase === 'ready_to_speak') {
+        phase = 'speaking';
+        renderPracticeUI();
+        startCountdown(state.speakMinutes * 60, () => {
+          phase = 'review';
+          renderPracticeUI();
+        });
+      }
+    }
+
+    function handleSkipPhase() {
+      stopTimer();
+      if (phase === 'researching') {
+        phase = 'ready_to_speak';
+        renderPracticeUI();
+      } else if (phase === 'prepping') {
+        phase = 'speaking';
+        renderPracticeUI();
+        startCountdown(state.speakMinutes * 60, () => {
+          phase = 'review';
+          renderPracticeUI();
+        });
+      } else if (phase === 'speaking') {
+        phase = 'review';
+        renderPracticeUI();
+      }
+    }
+
+    function rateAndSaveRound(rating) {
+      if (!currentTopic) return;
+      state.topicStatus[currentTopic.id] = rating;
+      const entry = {
+        id: currentTopic.id,
+        title: currentTopic.title,
+        category: currentTopic.category,
+        tier: currentTopic.tier,
+        mode: currentTopic.mode,
+        rating,
+        notes: getCurrentNotes(),
+        date: new Date().toISOString(),
+        spokenSec: Math.max(0, state.speakMinutes * 60 - (phase === 'review' ? 0 : timerRemaining))
+      };
+      state.history.unshift(entry);
+      saveState();
+      updateStats();
+      updatePoolBadge();
+      showToast(rating === 'mastered' ? 'Marked Mastered & saved!' : 'Saved to History for review.');
+      drawRandomTopic();
+    }
+
+    // =========================================================================
+    // OPTIONAL LOCAL AUDIO RECORDER
+    // =========================================================================
+    function resetRecorderUI() {
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        try { mediaRecorder.stop(); } catch (e) {}
+      }
+      if (audioObjectUrl) {
+        URL.revokeObjectURL(audioObjectUrl);
+        audioObjectUrl = null;
+      }
+      $('recStartBtn').classList.remove('hidden-strict');
+      $('recStopBtn').classList.add('hidden-strict');
+      $('recStatusDot').classList.add('hidden-strict');
+      $('recPlaybackWrap').classList.add('hidden-strict');
+      $('recMessage').classList.add('hidden-strict');
+    }
+
+    async function startRecording() {
+      $('recMessage').classList.add('hidden-strict');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        $('recMessage').textContent = 'Microphone recording is not available in this browser view.';
+        $('recMessage').classList.remove('hidden-strict');
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          const blob = new Blob(audioChunks, { type: 'audio/webm' });
+          if (audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
+          audioObjectUrl = URL.createObjectURL(blob);
+          $('recAudio').src = audioObjectUrl;
+          $('recDownloadBtn').href = audioObjectUrl;
+          $('recPlaybackWrap').classList.remove('hidden-strict');
+          $('recStartBtn').classList.remove('hidden-strict');
+          $('recStopBtn').classList.add('hidden-strict');
+          $('recStatusDot').classList.add('hidden-strict');
+        };
+        mediaRecorder.start();
+        $('recStartBtn').classList.add('hidden-strict');
+        $('recStopBtn').classList.remove('hidden-strict');
+        $('recStatusDot').classList.remove('hidden-strict');
+      } catch (err) {
+        $('recMessage').textContent = 'Microphone permission denied or unavailable. You can still practice aloud without recording.';
+        $('recMessage').classList.remove('hidden-strict');
+      }
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+      }
+    }
+
+    // =========================================================================
+    // STATS, LIBRARY, HISTORY, MY LISTS
+    // =========================================================================
+    function updateStats() {
+      const total = BUILTIN_TOPICS.length;
+      let mastered = 0, review = 0;
+      BUILTIN_TOPICS.forEach((t) => {
+        const s = state.topicStatus[t.id];
+        if (s === 'mastered') mastered++;
+        if (s === 'review' || s === 'blank') review++;
+      });
+      $('statTotal').textContent = String(total);
+      $('statMastered').textContent = String(mastered);
+      $('statRounds').textContent = String(state.history.length);
+      $('statReview').textContent = String(review);
+    }
+
+    function renderLibrary() {
+      document.querySelectorAll('.lib-mode-btn').forEach((btn) => {
+        const active = btn.dataset.libmode === libModeFilter;
+        btn.className = active
+          ? 'lib-mode-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white dark:bg-slate-900 text-ink-900 dark:text-white shadow-xs'
+          : 'lib-mode-btn px-3 py-1.5 rounded-md text-xs font-medium text-ink-600 dark:text-slate-400';
+      });
+
+      const q = $('libSearch').value.trim().toLowerCase();
+      const cat = $('libCategory').value;
+      const tier = $('libTier').value;
+      const status = $('libStatus').value;
+
+      const filtered = BUILTIN_TOPICS.filter((t) => {
+        if (libModeFilter !== 'ALL' && t.mode !== libModeFilter) return false;
+        if (cat !== 'ALL' && t.category !== cat) return false;
+        if (tier !== 'ALL' && t.tier !== tier) return false;
+        if (q && !t.title.toLowerCase().includes(q) && !t.category.toLowerCase().includes(q) && !(t.hint || '').toLowerCase().includes(q)) return false;
+        const st = state.topicStatus[t.id] || 'new';
+        if (status === 'bookmarked' && !state.bookmarks[t.id]) return false;
+        if (status === 'review' && st !== 'review' && st !== 'blank') return false;
+        if (status !== 'ALL' && status !== 'bookmarked' && status !== 'review' && st !== status) return false;
+        return true;
+      });
+
+      const rCount = BUILTIN_TOPICS.filter((t) => t.mode === 'research').length;
+      const iCount = BUILTIN_TOPICS.filter((t) => t.mode === 'impromptu').length;
+      $('libraryCountLabel').textContent = `${filtered.length} shown · ${BUILTIN_TOPICS.length} total (${rCount} Deep Research, ${iCount} Impromptu Drills)`;
+
+      const grid = $('libraryGrid');
+      const empty = $('libraryEmpty');
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden-strict');
+        return;
+      }
+      empty.classList.add('hidden-strict');
+
+      grid.innerHTML = filtered.map((t) => {
+        const st = state.topicStatus[t.id];
+        const bm = !!state.bookmarks[t.id];
+        let stChip = '';
+        if (st === 'mastered') stChip = '<span class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">● Mastered</span>';
+        else if (st === 'review') stChip = '<span class="text-[11px] font-medium text-amber-600 dark:text-amber-400">● Review</span>';
+        else if (st === 'blank') stChip = '<span class="text-[11px] font-medium text-rose-600 dark:text-rose-400">● Study soon</span>';
+        else if (st === 'ignored') stChip = '<span class="text-[11px] font-medium text-ink-400">Skipped</span>';
+
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-paper-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-3 hover:border-accent-500/50 transition-colors">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide border ${tierBadgeClasses(t.tier)}">${escapeHtml(t.tier)}</span>
+                  <span class="text-[11px] text-ink-500 dark:text-slate-400">${escapeHtml(t.category)}</span>
+                </div>
+                ${stChip}
+              </div>
+              <h3 class="text-sm font-semibold text-ink-900 dark:text-white leading-snug">${escapeHtml(t.title)}</h3>
+              <p class="text-xs text-ink-500 dark:text-slate-400 leading-relaxed">${escapeHtml(t.hint)}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-paper-100 dark:border-slate-800">
+              <div class="flex items-center gap-1">
+                <button data-lib-bm="${t.id}" class="p-1.5 rounded-md hover:bg-paper-100 dark:hover:bg-slate-800 text-ink-500 dark:text-slate-400" title="Bookmark">
+                  <i data-lucide="bookmark" class="w-3.5 h-3.5 ${bm ? 'fill-current text-accent-600 dark:text-blue-400' : ''}"></i>
+                </button>
+                <button data-lib-status="${t.id}" data-next="${st === 'mastered' ? 'new' : 'mastered'}" class="px-2 py-1 rounded-md text-[11px] font-medium hover:bg-paper-100 dark:hover:bg-slate-800 text-ink-600 dark:text-slate-300">
+                  ${st === 'mastered' ? 'Unmark' : 'Mark mastered'}
+                </button>
+              </div>
+              <button data-lib-practice="${t.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-ink-900 dark:bg-white text-white dark:text-ink-900 hover:bg-ink-800 dark:hover:bg-slate-100">
+                Practice <i data-lucide="arrow-right" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderHistory() {
+      const list = $('historyList');
+      const empty = $('historyEmpty');
+      if (state.history.length === 0) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden-strict');
+        return;
+      }
+      empty.classList.add('hidden-strict');
+      list.innerHTML = state.history.map((h, idx) => {
+        const dt = new Date(h.date);
+        const dateStr = isNaN(dt.getTime()) ? '' : dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        const ratingBadge = h.rating === 'mastered'
+          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">Mastered</span>'
+          : h.rating === 'review'
+            ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300">Review</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300">Study Soon</span>';
+        const n = h.notes || {};
+        const hasNotes = n.def || n.math || n.example || n.caveat;
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-paper-200 dark:border-slate-800 p-4 space-y-2.5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  ${ratingBadge}
+                  <span class="text-xs text-ink-500 dark:text-slate-400">${escapeHtml(h.category)} · ${dateStr}</span>
+                </div>
+                <h3 class="text-sm font-semibold text-ink-900 dark:text-white">${escapeHtml(h.title)}</h3>
+              </div>
+              <button data-hist-practice="${idx}" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-paper-100 dark:bg-slate-800 hover:bg-paper-200 dark:hover:bg-slate-700">Re-practice</button>
+            </div>
+            ${hasNotes ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-paper-100 dark:border-slate-800 text-xs text-ink-600 dark:text-slate-300">
+                ${n.def ? `<div><span class="font-semibold">Def:</span> ${escapeHtml(n.def)}</div>` : ''}
+                ${n.math ? `<div><span class="font-semibold">Mech:</span> ${escapeHtml(n.math)}</div>` : ''}
+                ${n.example ? `<div><span class="font-semibold">Ex:</span> ${escapeHtml(n.example)}</div>` : ''}
+                ${n.caveat ? `<div><span class="font-semibold">Caveat:</span> ${escapeHtml(n.caveat)}</div>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLists() {
+      const container = $('customListsContainer');
+      const bmCount = BUILTIN_TOPICS.filter((t) => !!state.bookmarks[t.id]).length;
+      $('bookmarkedCountDesc').textContent = `${bmCount} topic${bmCount === 1 ? '' : 's'} bookmarked from the main library.`;
+      $('practiceBookmarksBtn').disabled = bmCount === 0;
+
+      if (state.customLists.length === 0) {
+        container.innerHTML = `<div class="md:col-span-2 text-center py-8 bg-white dark:bg-slate-900 rounded-xl border border-dashed border-paper-200 dark:border-slate-700 text-xs text-ink-500 dark:text-slate-400">No custom lists yet. Create one above to cram for a specific role or company.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.customLists.map((list) => `
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-paper-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm font-semibold text-ink-900 dark:text-white">${escapeHtml(list.name)}</h3>
+              <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-paper-100 dark:bg-slate-800 text-ink-500">${escapeHtml(list.mode)}</span>
+            </div>
+            <p class="text-xs text-ink-500 dark:text-slate-400 mt-1">${list.items.length} topic${list.items.length === 1 ? '' : 's'}</p>
+            <div class="text-xs text-ink-600 dark:text-slate-300 mt-2 line-clamp-2">${escapeHtml(list.items.slice(0, 3).join(' · '))}${list.items.length > 3 ? '…' : ''}</div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-paper-100 dark:border-slate-800">
+            <button data-del-list="${list.id}" class="text-xs text-rose-600 dark:text-rose-400 hover:underline">Delete</button>
+            <button data-use-list="${list.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-accent-600 text-white hover:bg-accent-700">Practice List</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // EVENT WIRING
+    // =========================================================================
+    function initEvents() {
+      // Header nav
+      $('brandBtn').addEventListener('click', () => switchView('practice'));
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchView(btn.dataset.nav));
+      });
+      $('themeToggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+      $('soundToggle').addEventListener('click', () => {
+        state.sound = !state.sound;
+        saveState();
+        applyTheme();
+        showToast(state.sound ? 'Timer chimes on' : 'Timer chimes muted');
+      });
+
+      // Mode switch
+      $('modeResearchBtn').addEventListener('click', () => {
+        if (state.mode === 'research') return;
+        stopTimer();
+        state.mode = 'research';
+        activeCustomListId = null;
+        currentTopic = null;
+        phase = 'idle';
+        saveState();
+        populateCategoryDropdowns();
+        renderPracticeUI();
+        updatePoolBadge();
+      });
+      $('modeImpromptuBtn').addEventListener('click', () => {
+        if (state.mode === 'impromptu') return;
+        stopTimer();
+        state.mode = 'impromptu';
+        activeCustomListId = null;
+        currentTopic = null;
+        phase = 'idle';
+        saveState();
+        populateCategoryDropdowns();
+        renderPracticeUI();
+        updatePoolBadge();
+      });
+
+      $('clearActiveListBtn').addEventListener('click', () => {
+        activeCustomListId = null;
+        currentTopic = null;
+        phase = 'idle';
+        updatePoolBadge();
+        renderPracticeUI();
+      });
+
+      // Practice filters & settings
+      $('practiceCategory').addEventListener('change', updatePoolBadge);
+      $('practiceTier').addEventListener('change', updatePoolBadge);
+      $('skipMasteredCheck').checked = state.skipMastered;
+      $('skipMasteredCheck').addEventListener('change', (e) => {
+        state.skipMastered = e.target.checked;
+        saveState();
+        updatePoolBadge();
+      });
+
+      $('researchMinutesSelect').value = String(state.researchMinutes);
+      $('researchMinutesSelect').addEventListener('change', (e) => {
+        state.researchMinutes = Number(e.target.value) || 10;
+        saveState();
+        if (phase === 'idle' || phase === 'drawn') renderPracticeUI();
+      });
+      $('prepSecondsSelect').value = String(state.prepSeconds);
+      $('prepSecondsSelect').addEventListener('change', (e) => {
+        state.prepSeconds = Number(e.target.value) || 0;
+        saveState();
+        if (phase === 'idle' || phase === 'drawn') renderPracticeUI();
+      });
+      $('speakMinutesSelect').value = String(state.speakMinutes);
+      $('speakMinutesSelect').addEventListener('change', (e) => {
+        state.speakMinutes = Number(e.target.value) || 2;
+        saveState();
+        if (phase === 'idle' || phase === 'drawn' || phase === 'ready_to_speak') renderPracticeUI();
+      });
+
+      // Practice buttons
+      $('drawBtn').addEventListener('click', drawRandomTopic);
+      $('primaryPhaseBtn').addEventListener('click', handlePrimaryPhaseAction);
+      $('pauseBtn').addEventListener('click', () => {
+        timerPaused = !timerPaused;
+        $('pauseBtnLabel').textContent = timerPaused ? 'Resume' : 'Pause';
+      });
+      $('skipPhaseBtn').addEventListener('click', handleSkipPhase);
+
+      // Topic quick actions
+      $('toggleHintBtn').addEventListener('click', () => {
+        hintVisible = !hintVisible;
+        renderPracticeUI();
+      });
+      $('bookmarkTopicBtn').addEventListener('click', () => {
+        if (!currentTopic) return;
+        if (state.bookmarks[currentTopic.id]) {
+          delete state.bookmarks[currentTopic.id];
+          showToast('Removed bookmark');
+        } else {
+          state.bookmarks[currentTopic.id] = true;
+          showToast('Bookmarked topic');
+        }
+        saveState();
+        renderPracticeUI();
+      });
+      $('ignoreTopicBtn').addEventListener('click', () => {
+        if (!currentTopic) return;
+        state.topicStatus[currentTopic.id] = 'ignored';
+        saveState();
+        showToast('Skipped — won\'t show when "Skip mastered" is on.');
+        drawRandomTopic();
+      });
+
+      // Rating buttons
+      document.querySelectorAll('.rate-btn').forEach((btn) => {
+        btn.addEventListener('click', () => rateAndSaveRound(btn.dataset.rate));
+      });
+
+      // Audio recorder
+      $('recStartBtn').addEventListener('click', startRecording);
+      $('recStopBtn').addEventListener('click', stopRecording);
+
+      // Library controls
+      document.querySelectorAll('.lib-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          libModeFilter = btn.dataset.libmode;
+          populateCategoryDropdowns();
+          renderLibrary();
+        });
+      });
+      ['libSearch', 'libCategory', 'libTier', 'libStatus'].forEach((id) => {
+        $(id).addEventListener(id === 'libSearch' ? 'input' : 'change', renderLibrary);
+      });
+      $('libraryGrid').addEventListener('click', (e) => {
+        const bmBtn = e.target.closest('[data-lib-bm]');
+        if (bmBtn) {
+          const id = bmBtn.dataset.libBm;
+          if (state.bookmarks[id]) delete state.bookmarks[id];
+          else state.bookmarks[id] = true;
+          saveState();
+          renderLibrary();
+          return;
+        }
+        const stBtn = e.target.closest('[data-lib-status]');
+        if (stBtn) {
+          const id = stBtn.dataset.libStatus;
+          const next = stBtn.dataset.next;
+          if (next === 'new') delete state.topicStatus[id];
+          else state.topicStatus[id] = next;
+          saveState();
+          updateStats();
+          renderLibrary();
+          return;
+        }
+        const prBtn = e.target.closest('[data-lib-practice]');
+        if (prBtn) {
+          const topic = BUILTIN_TOPICS.find((t) => t.id === prBtn.dataset.libPractice);
+          if (topic) loadTopicIntoPractice(topic);
+        }
+      });
+
+      // History controls
+      $('goPracticeFromHistory').addEventListener('click', () => switchView('practice'));
+      $('historyList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-hist-practice]');
+        if (!btn) return;
+        const h = state.history[Number(btn.dataset.histPractice)];
+        if (!h) return;
+        const found = BUILTIN_TOPICS.find((t) => t.id === h.id) || {
+          id: h.id, title: h.title, category: h.category, tier: h.tier || 'Custom', mode: h.mode || 'research', hint: ''
+        };
+        loadTopicIntoPractice(found);
+      });
+      $('exportHistoryBtn').addEventListener('click', () => {
+        if (state.history.length === 0) {
+          showToast('No history to export yet.');
+          return;
+        }
+        const blob = new Blob([JSON.stringify(state.history, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'unprompted-ml-history.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Exported history JSON');
+      });
+      $('clearHistoryBtn').addEventListener('click', () => {
+        openConfirm('Clear practice history?', 'This permanently removes your saved rounds and notes from this browser.', () => {
+          state.history = [];
+          saveState();
+          renderHistory();
+          updateStats();
+          showToast('History cleared');
+        });
+      });
+
+      // Custom Lists controls
+      $('createListBtn').addEventListener('click', () => {
+        const name = $('newListName').value.trim();
+        const mode = $('newListMode').value;
+        const rawLines = $('newListItems').value.split('\n').map((s) => s.trim()).filter(Boolean);
+        const unique = Array.from(new Set(rawLines));
+        if (!name) {
+          showToast('Enter a list name first.');
+          return;
+        }
+        if (unique.length === 0) {
+          showToast('Paste at least one topic (one per line).');
+          return;
+        }
+        state.customLists.unshift({
+          id: String(Date.now()),
+          name,
+          mode,
+          items: unique,
+          createdAt: new Date().toISOString()
+        });
+        $('newListName').value = '';
+        $('newListItems').value = '';
+        saveState();
+        renderLists();
+        showToast(`Saved "${name}" (${unique.length} topics)`);
+      });
+      $('customListsContainer').addEventListener('click', (e) => {
+        const useBtn = e.target.closest('[data-use-list]');
+        if (useBtn) {
+          const list = state.customLists.find((l) => l.id === useBtn.dataset.useList);
+          if (!list) return;
+          activeCustomListId = list.id;
+          state.mode = list.mode;
+          currentTopic = null;
+          phase = 'idle';
+          saveState();
+          populateCategoryDropdowns();
+          switchView('practice');
+          drawRandomTopic();
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-list]');
+        if (delBtn) {
+          const id = delBtn.dataset.delList;
+          openConfirm('Delete custom list?', 'Your saved topics in this list will be removed.', () => {
+            state.customLists = state.customLists.filter((l) => l.id !== id);
+            if (activeCustomListId === id) activeCustomListId = null;
+            saveState();
+            renderLists();
+            showToast('List deleted');
+          });
+        }
+      });
+      $('practiceBookmarksBtn').addEventListener('click', () => {
+        activeCustomListId = '__BOOKMARKS__';
+        currentTopic = null;
+        phase = 'idle';
+        switchView('practice');
+        drawRandomTopic();
+      });
+
+      // Modal actions
+      $('confirmCancelBtn').addEventListener('click', () => {
+        pendingConfirmAction = null;
+        $('confirmModal').classList.add('hidden-strict');
+      });
+      $('confirmOkBtn').addEventListener('click', () => {
+        const fn = pendingConfirmAction;
+        pendingConfirmAction = null;
+        $('confirmModal').classList.add('hidden-strict');
+        if (typeof fn === 'function') fn();
+      });
+    }
+
+    // Boot
+    applyTheme();
+    populateCategoryDropdowns();
+    initEvents();
+    renderPracticeUI();
+    updatePoolBadge();
+    updateStats();
+    switchView('practice');
+  </script>
+</body>
+</html>
