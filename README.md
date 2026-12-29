@@ -2,7 +2,7 @@
 
 AI and ML interview speaking practice: draw a topic, research it on a timer, close your notes, then explain it aloud.
 
-**Live demo:** https://bhavya-annabattula.github.io/<repo-name>/
+**Live demo:** https://bhavya-annabattula.github.io/Quiz_me/
 
 ## Features
 - Two modes: Deep Research and Impromptu Drill
