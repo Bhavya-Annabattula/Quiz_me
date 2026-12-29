@@ -1110,19 +1110,22 @@ html.dark #stage{background:linear-gradient(160deg,#f4ead4,#d5c4a3)!important}
       stopTimer();
       timerTotal = Math.max(1, seconds);
       timerRemaining = seconds;
-      timerPaused = false;
       updateTimerUI();
 
+      let msLeft = seconds * 1000;
+      let last = Date.now();
       timerInterval = setInterval(() => {
-        if (timerPaused) return;
-        timerRemaining -= 1;
+        const now = Date.now();
+        if (!timerPaused) msLeft -= now - last;
+        last = now;
+        timerRemaining = Math.max(0, Math.ceil(msLeft / 1000));
         updateTimerUI();
-        if (timerRemaining <= 0) {
+        if (msLeft <= 0) {
           stopTimer();
           playChime('done');
           onComplete();
         }
-      }, 1000);
+      }, 250);
     }
 
     function updateTimerUI() {
@@ -1149,6 +1152,8 @@ html.dark #stage{background:linear-gradient(160deg,#f4ead4,#d5c4a3)!important}
     }
 
     function renderPracticeUI() {
+      if (phase !== 'speaking' && phase !== 'ready_to_speak') stopRecording();
+
       // Mode switcher styles
       const isRes = state.mode === 'research';
       $('modeResearchBtn').className = isRes
@@ -1419,7 +1424,7 @@ html.dark #stage{background:linear-gradient(160deg,#f4ead4,#d5c4a3)!important}
         rating,
         notes: getCurrentNotes(),
         date: new Date().toISOString(),
-        spokenSec: Math.max(0, state.speakMinutes * 60 - (phase === 'review' ? 0 : timerRemaining))
+        spokenSec: Math.max(0, timerTotal - timerRemaining)
       };
       state.history.unshift(entry);
       saveState();
@@ -1433,8 +1438,11 @@ html.dark #stage{background:linear-gradient(160deg,#f4ead4,#d5c4a3)!important}
     // OPTIONAL LOCAL AUDIO RECORDER
     // =========================================================================
     function resetRecorderUI() {
-      if (mediaRecorder && mediaRecorder.state === 'recording') {
-        try { mediaRecorder.stop(); } catch (e) {}
+      if (mediaRecorder) {
+        const old = mediaRecorder;
+        old.onstop = () => old.stream.getTracks().forEach((t) => t.stop());
+        if (old.state === 'recording') old.stop();
+        mediaRecorder = null;
       }
       if (audioObjectUrl) {
         URL.revokeObjectURL(audioObjectUrl);
